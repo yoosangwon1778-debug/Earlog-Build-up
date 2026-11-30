@@ -6,6 +6,7 @@ import CoverArt from '../components/CoverArt'
 import { MOODS } from '../constants/moods'
 import Chip from '../components/Chip'
 import { Lock } from 'lucide-react'
+
 import './Landing.css'
 const PREVIEW_DAYS = [
     'CALM', 'FLUTTER', null, 'EXCITED', null, null, 'CALM',
@@ -17,6 +18,13 @@ const FEATURE_GENRES = [
     { label: '댄스', key: 'dance' },
     { label: '발라드', key: 'ballad' },
     { label: '인디', key: 'indie' },
+]
+const REPORT_MOOD_COUNTS = { CALM: 5, FLUTTER: 2, EXCITED: 2, FOCUS: 2, GLOOMY: 1 }
+
+const REPORT_ARTISTS = [
+    { rank: 1, name: '아이유', mood: 'CALM', count: 3 },
+    { rank: 2, name: 'NewJeans', mood: 'EXCITED', count: 2 },
+    { rank: 3, name: '검정치마', mood: 'FLUTTER', count: 2 },
 ]
 
 const Landing = () => {
@@ -145,6 +153,69 @@ const Landing = () => {
                                 <p>내 기록은 로그인한 나만 봐요. 다른 사람에게 공개되지 않아요.</p>
                             </div>
                         </article>
+                    </div>
+                </div>
+            </section>
+            <section className="landing-report" id='report'>
+                <div className="landing-inner report-inner">
+                    <div className="report-text">
+                        <h2 className="section-title">한 달이 지나면,<br />이런 게 남아요</h2>
+                        <p className="section-desc">따로 정리하지 않아도 돼요.<br />한 달 동안 남긴 노래로 Earlog가<br />나만의 월간 리포트를 만들어요.</p>
+                    </div>
+                    <div className="report-card">
+                        <div className="report-head">
+                            <strong className="report-head-title">11월의 리포트</strong>
+                            <span className="report-head-month">2026. 11</span>
+                        </div>
+                        <div className="report-stats">
+                            <div className="report-stat">
+                                <strong className="report-stat-num">12<span className="report-stat-unit">곡</span></strong>
+                                <span className="report-stat-label">이번 달에 남긴 노래</span>
+                            </div>
+                            <div className="report-stat">
+                                <strong className="report-stat-num">4<span className="report-stat-unit">일</span></strong>
+                                <span className="report-stat-label">가장 길게 이어 쓴 기록</span>
+                            </div>
+                            <div className="report-stat is-accent">
+                                <strong className="report-stat-genre">발라드</strong>
+                                <span className="report-stat-label">가장 많이 들은 장르 · 5곡</span>
+                            </div>
+                        </div>
+                        <div className="report-bottom">
+                            <div className="report-moods">
+                                <strong className="report-sub-title">이번 달의 분위기</strong>
+                                <div className="mood-bar">
+                                    {MOODS.map((mood) => (
+                                        <span
+                                            key={mood.id}
+                                            className="mood-bar-part"
+                                            style={{ flex: REPORT_MOOD_COUNTS[mood.id], backgroundColor: mood.a }}
+                                        ></span>
+                                    ))}
+                                </div>
+                                <div className="mood-legend">
+                                    {MOODS.map((mood) => (
+                                        <span key={mood.id} className="mood-legend-item">
+                                            <span className="mood-legend-dot" style={{ backgroundColor: mood.a }}></span>
+                                            {mood.label}
+                                            <span className="mood-legend-count">{REPORT_MOOD_COUNTS[mood.id]}</span>
+                                        </span>
+                                    ))}
+                                </div>
+                                <p className="report-moods-note">11월은 잔잔한 노래가 가장 많았어요.</p>
+                            </div>
+                            <div className="report-artists">
+                                <strong className="report-sub-title">많이 들은 가수</strong>
+                                {REPORT_ARTISTS.map((artist) => (
+                                    <div key={artist.rank} className="artist-row">
+                                        <span className="artist-rank">{artist.rank}</span>
+                                        <CoverArt mood={artist.mood} size={40} radius={10} lp={false} />
+                                        <span className="artist-name">{artist.name}</span>
+                                        <span className="artist-count">{artist.count}곡</span>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
                     </div>
                 </div>
             </section>
