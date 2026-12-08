@@ -1,9 +1,21 @@
 .landing {
+    /* 장식 (랜딩에서만) */
     --deco-highlight: rgba(255, 214, 120, .7);
     --deco-tape: rgba(165, 139, 255, .5);
     --deco-pen: var(--mood-flutter-a);
     --deco-grid: #ECEAF4;
     --font-hand: 'Nanum Pen Script', cursive;
+
+    /* 장면 사진 자리 그림 (실제 사진이 생기면 img로 바꿈) */
+    --scene-night-top: #3A4BB8;
+    --scene-night-bottom: #12153A;
+    --scene-light: #FFF1CC;
+    --scene-glow: rgba(255, 214, 140, .32);
+
+    /* 그림자 */
+    --shadow-field: 0 16px 36px rgba(30, 29, 51, .10);
+    --shadow-deco: 0 24px 50px rgba(30, 29, 51, .18);
+    --shadow-deco-sm: 0 16px 26px rgba(30, 29, 51, .18);
 
     min-height: 100vh;
     background-color: var(--bg);

@@ -1,4 +1,5 @@
 import LandingHeader from './landing/LandingHeader'
+import LandingHero from './landing/LandingHero'
 import './Landing.css'
 
 const Landing = () => {
@@ -6,7 +7,8 @@ const Landing = () => {
         <div className='landing'>
             <LandingHeader />
             <main>
-                {/* 히어로 → 이번 주 → 기능 카드 → 한 달 결산 → 시작하기 순서로 채움 */}
+                <LandingHero />
+                {/* 이번 주 → 기능 카드 → 한 달 결산 → 시작하기 순서로 채움 */}
             </main>
         </div>
     )
