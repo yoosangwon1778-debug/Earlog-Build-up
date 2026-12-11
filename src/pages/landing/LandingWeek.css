@@ -1,0 +1,66 @@
+.landing-week {
+    padding: 24px 0 104px;
+}
+
+.landing-week-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 28px;
+}
+
+.landing-week-head h2 {
+    font-size: 30px;
+    font-weight: 900;
+    letter-spacing: -1px;
+}
+
+.landing-week-note {
+    font-family: var(--font-hand);
+    font-size: 26px;
+    color: var(--accent-text);
+}
+
+.landing-week-list {
+    display: flex;
+    justify-content: space-between;
+    gap: 28px;
+}
+
+/* 오늘은? 빈칸 */
+.landing-week-today {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.landing-week-empty {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    width: 200px;
+    height: 200px;
+    border-radius: 10px;
+    box-shadow: inset 0 0 0 2px var(--border-strong);
+    color: var(--text-muted);
+}
+
+.landing-week-plus {
+    font-size: 34px;
+    font-weight: 300;
+    line-height: 1;
+}
+
+.landing-week-ask {
+    font-family: var(--font-hand);
+    font-size: 24px;
+}
+
+.landing-week-date {
+    text-align: right;
+    font-family: var(--font-num);
+    font-size: 13px;
+    color: var(--text-muted);
+}
