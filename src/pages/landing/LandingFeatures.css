@@ -1,0 +1,62 @@
+.landing-features {
+    padding: 0 0 112px;
+}
+
+/* 제목(왼쪽) + 설명(오른쪽, 바닥 맞춤) */
+.landing-features-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+    margin-bottom: 40px;
+}
+
+.landing-features-head h2 {
+    font-size: 46px;
+    font-weight: 900;
+    letter-spacing: -1.5px;
+    line-height: 1.2;
+}
+
+.landing-features-head p {
+    font-size: 16px;
+    color: var(--text-2);
+}
+
+/* 카드 2×2 */
+.landing-features-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.landing-feature {
+    display: flex;
+    align-items: flex-start;
+    gap: 22px;
+    padding: 28px;
+    background-color: var(--surface);
+    border-radius: var(--radius-lg);
+}
+
+.landing-feature-text {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.landing-feature-text h3 {
+    font-size: 21px;
+    font-weight: 900;
+}
+
+.landing-feature-text p {
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--text-2);
+}
+
+.landing-feature-hand {
+    font-family: var(--font-hand);
+    font-size: 24px;
+}
