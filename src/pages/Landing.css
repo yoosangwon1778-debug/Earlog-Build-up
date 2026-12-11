@@ -16,6 +16,9 @@
     --shadow-field: 0 16px 36px rgba(30, 29, 51, .10);
     --shadow-deco: 0 24px 50px rgba(30, 29, 51, .18);
     --shadow-deco-sm: 0 16px 26px rgba(30, 29, 51, .18);
+    --shadow-paper: 0 30px 60px rgba(30, 29, 51, .12);
+    --shadow-cell: 0 6px 12px rgba(30, 29, 51, .12);
+    --shadow-sticker: 0 10px 20px rgba(91, 63, 217, .3);
 
     min-height: 100vh;
     background-color: var(--bg);

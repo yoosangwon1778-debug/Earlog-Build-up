@@ -1,0 +1,36 @@
+.mood-bar {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* 이름 44px | 막대 남는 폭 | 숫자 24px */
+.mood-bar-row {
+    display: grid;
+    grid-template-columns: 44px 1fr 24px;
+    gap: 12px;
+    align-items: center;
+}
+
+.mood-bar-label {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.mood-bar-track {
+    height: 12px;
+    border-radius: var(--radius-pill);
+    background-color: var(--chip-bg);
+}
+
+.mood-bar-fill {
+    display: block;
+    height: 100%;
+    border-radius: var(--radius-pill);
+}
+
+.mood-bar-count {
+    font-family: var(--font-num);
+    font-size: 14px;
+    font-weight: 700;
+}

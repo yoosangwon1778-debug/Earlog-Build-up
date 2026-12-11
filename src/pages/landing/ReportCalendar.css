@@ -1,0 +1,202 @@
+/* 종이처럼 살짝 기운 흰 달력 */
+.report-cal {
+    position: relative;
+    padding: 34px 34px 30px;
+    background-color: var(--surface);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-paper);
+    transform: rotate(1.5deg);
+}
+
+/* 위 가운데 노란 테이프 */
+.report-cal-tape {
+    position: absolute;
+    top: -15px;
+    left: calc(50% - 60px);
+    width: 120px;
+    height: 30px;
+    background-color: var(--deco-highlight);
+    transform: rotate(-3deg);
+}
+
+/* 왼쪽 위 "12 곡 기록" 동그라미 스티커 */
+.report-cal-sticker {
+    position: absolute;
+    top: -28px;
+    left: -30px;
+    width: 92px;
+    height: 92px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-pill);
+    background-color: var(--accent);
+    color: var(--invert-text);
+    box-shadow: 0 0 0 5px var(--surface), var(--shadow-sticker);
+    transform: rotate(-10deg);
+    line-height: 1;
+}
+
+.report-cal-sticker strong {
+    font-family: var(--font-num);
+    font-size: 26px;
+    font-weight: 700;
+}
+
+.report-cal-sticker span {
+    font-family: var(--font-hand);
+    font-size: 20px;
+}
+
+/* 2026. 11 + 손글씨 */
+.report-cal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 6px;
+}
+
+.report-cal-month {
+    padding-left: 52px; /* 스티커 자리 비우기 */
+    font-family: var(--font-num);
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.report-cal-note {
+    font-family: var(--font-hand);
+    font-size: 28px;
+    color: var(--accent-text);
+}
+
+/* 분위기 색 범례 */
+.report-cal-legend {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.report-cal-legend li {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 13px;
+    color: var(--text-2);
+}
+
+.report-cal-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+}
+
+/* 요일 + 날짜 칸: 64px 7칸, 사이 8px */
+.report-cal-weekdays,
+.report-cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 64px);
+    gap: 8px;
+}
+
+.report-cal-weekdays {
+    margin-bottom: 10px;
+}
+
+.report-cal-weekdays span {
+    text-align: center;
+    font-family: var(--font-num);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-muted);
+}
+
+.report-cal-weekdays span:first-child {
+    color: var(--sunday);
+}
+
+.report-cal-grid {
+    position: relative;
+}
+
+/* 기록한 날(CoverArt) · 빈 날 공통 */
+.report-cal-grid .cover-art {
+    box-shadow: var(--shadow-cell);
+    color: var(--invert-text);
+}
+
+.report-cal-day {
+    position: relative;
+    width: 64px;
+    height: 64px;
+    border-radius: var(--radius-sm);
+    background-color: var(--chip-bg);
+    color: var(--text-muted);
+}
+
+.report-cal-num {
+    position: absolute;
+    top: 7px;
+    left: 9px;
+    font-family: var(--font-num);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* 오늘 칸: 보라 안쪽 테두리 + 가운데 숫자 · 손글씨 */
+.report-cal-today {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: transparent;
+    box-shadow: inset 0 0 0 2px var(--accent);
+    color: var(--accent-text);
+}
+
+.report-cal-today .report-cal-num {
+    position: static;
+}
+
+.report-cal-today-hand {
+    font-family: var(--font-hand);
+    font-size: 20px;
+    line-height: 1;
+}
+
+/* 분홍 펜 장식 */
+.report-cal-circle,
+.report-cal-streak {
+    position: absolute;
+    color: var(--deco-pen);
+    pointer-events: none;
+}
+
+.report-cal-circle {
+    top: 131px;
+    left: 59px;
+}
+
+.report-cal-streak {
+    top: 302px;
+    left: 154px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-hand);
+    font-size: 30px;
+    transform: rotate(-3deg);
+}
+
+.report-cal svg path {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.report-cal-circle path {
+    stroke-width: 3;
+}
