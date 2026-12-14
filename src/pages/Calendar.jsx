@@ -1,13 +1,56 @@
 import { useState } from 'react'
-import Chip from '../components/Chip'
-import { GENRES } from '../constants/genres'
-import { Plus, Pencil, Trash2 } from 'lucide-react'
-import CoverArt from '../components/CoverArt'
-import Button from '../components/Button'
+import MonthNav from '../components/MonthNav'
+import Segmented from '../components/Segmented'
+import YesterdayCard from './calendar/YesterdayCard'
+import { records } from '../data/records'
+import MonthReport from './calendar/MonthReport'
+import { toDateKey, toMonthKey } from '../lib/date'
+import CalendarGrid from './calendar/CalendarGrid'
+import './Calendar.css'
+
+const VIEWS = [
+  { label: '달력', to: '/calendar' },
+  { label: '타임라인', to: '/timeline' },
+]
 
 const Calendar = () => {
+  const today = new Date()
+  const [year, setYear] = useState(today.getFullYear())
+  const [month, setMonth] = useState(today.getMonth() + 1)
+  const yesterday = new Date(today)
+  yesterday.setDate(today.getDate() - 1)
+  const yesterdayRecord = records.find((r) => r.date === toDateKey(yesterday))
+  const monthRecords = records.filter((r) => r.date.startsWith(toMonthKey(year, month)))
+
+  const goPrev = () => {
+    if (month === 1) {
+      setYear(year - 1)
+      setMonth(12)
+    } else {
+      setMonth(month - 1)
+    }
+  }
+
+  const goNext = () => {
+    if (month === 12) {
+      setYear(year + 1)
+      setMonth(1)
+    } else {
+      setMonth(month + 1)
+    }
+  }
+
   return (
     <div className='calendar-page'>
+      <div className='calendar-head'>
+        <MonthNav year={year} month={month} onPrev={goPrev} onNext={goNext} />
+        <Segmented items={VIEWS} />
+      </div>
+      <div className='calendar-top'>
+        <YesterdayCard record={yesterdayRecord} date={yesterday} />
+        <MonthReport month={month} monthRecords={monthRecords} />
+      </div>
+            <CalendarGrid year={year} month={month} monthRecords={monthRecords} todayKey={toDateKey(today)} />
     </div>
   )
 }

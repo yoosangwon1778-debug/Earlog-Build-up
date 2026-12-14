@@ -1,0 +1,57 @@
+.calendar-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 10px;
+  font-family: var(--font-num);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+}
+
+.calendar-weekdays li {
+  padding-left: 4px;
+}
+
+.calendar-weekdays .is-sunday {
+  color: var(--sunday);
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.calendar-cell {
+  position: relative;
+  height: 118px;
+  padding: 12px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--surface-low);
+  overflow: hidden;
+}
+
+.calendar-day {
+  font-family: var(--font-num);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-2);
+}
+
+.calendar-cell.is-sunday .calendar-day {
+  color: var(--sunday);
+}
+
+.calendar-cell.is-other {
+  background: transparent;
+}
+
+.calendar-cell.is-other .calendar-day {
+  color: var(--border-strong);
+}
