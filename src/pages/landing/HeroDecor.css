@@ -1,0 +1,123 @@
+/* 랜딩 2. 히어로 오른쪽 콜라주: 폴라로이드 · 티켓 · 잔잔 스티커 · 해시태그 · 화살표 */
+.hero-decor {
+    position: relative;
+    height: 600px;
+}
+
+.hero-polaroid {
+    position: absolute;
+    left: 40px;
+    top: 30px;
+    width: 380px;
+    padding: 18px 18px 64px;
+    background-color: var(--surface);
+    box-shadow: var(--shadow-deco);
+    transform: rotate(-4deg);
+}
+
+.hero-scene {
+    position: relative;
+    height: 344px;
+    overflow: hidden;
+    background: linear-gradient(165deg, var(--scene-night-top) 0%, var(--mood-calm-b) 60%, var(--scene-night-bottom) 100%);
+}
+
+.hero-light {
+    position: absolute;
+    border-radius: var(--radius-pill);
+    background-color: var(--scene-light);
+    box-shadow: 0 0 26px 9px var(--scene-glow);
+}
+
+.hero-light-1 { left: 16%; top: 22%; width: 7px; height: 7px; }
+.hero-light-2 { left: 52%; top: 30%; width: 5px; height: 5px; }
+.hero-light-3 { left: 78%; top: 15%; width: 8px; height: 8px; }
+
+.hero-horizon {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 62%;
+    height: 2px;
+    background-color: rgba(255, 255, 255, .2);
+}
+
+.hero-caption {
+    position: absolute;
+    left: 22px;
+    bottom: 16px;
+    font-family: var(--font-hand);
+    font-size: 30px;
+    line-height: 1.2;
+}
+
+.hero-tape {
+    position: absolute;
+    left: 128px;
+    top: -16px;
+    width: 120px;
+    height: 30px;
+    background-color: var(--deco-tape);
+    transform: rotate(4deg);
+}
+
+.hero-ticket {
+    position: absolute;
+    right: 0;
+    top: 300px;
+    transform: rotate(5deg);
+}
+
+.hero-sticker {
+    position: absolute;
+    left: 360px;
+    top: 6px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 104px;
+    height: 104px;
+    border-radius: 50%;
+    background-color: var(--mood-calm-a);
+    color: var(--invert-text);
+    box-shadow: 0 10px 20px rgba(31, 38, 96, .3), inset 0 0 0 5px rgba(255, 255, 255, .35);
+    transform: rotate(12deg);
+}
+
+.hero-sticker-mood {
+    font-family: var(--font-hand);
+    font-size: 36px;
+    line-height: 1;
+}
+
+.hero-sticker-label {
+    font-size: 11px;
+    font-weight: 700;
+    opacity: .85;
+}
+
+.hero-hashtag {
+    position: absolute;
+    left: 40px;
+    top: 500px;
+    font-family: var(--font-hand);
+    font-size: 30px;
+    color: var(--accent-text);
+    transform: rotate(-3deg);
+}
+
+.hero-arrow {
+    position: absolute;
+    left: 250px;
+    top: 470px;
+    color: var(--accent);
+}
+
+.hero-arrow path {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}

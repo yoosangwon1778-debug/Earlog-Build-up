@@ -1,0 +1,119 @@
+/* 랜딩 6. 시작하기 카드 둘레 장식: 빈 폴라로이드 · ??? 티켓 · 스티커 · 해시태그 */
+.start-decor > * {
+    position: absolute;
+}
+
+.start-polaroid {
+    top: 70px;
+    left: 64px;
+    width: 210px;
+    padding: 12px 12px 46px;
+    background-color: var(--surface);
+    box-shadow: var(--shadow-deco-sm);
+    transform: rotate(-7deg);
+}
+
+.start-polaroid-tape {
+    position: absolute;
+    top: -14px;
+    left: 60px;
+    width: 100px;
+    height: 30px;
+    background-color: var(--deco-tape);
+    transform: rotate(5deg);
+}
+
+.start-polaroid-empty {
+    height: 186px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    border: 2px dashed var(--border-strong);
+    color: var(--text-muted);
+    font-family: var(--font-hand);
+    font-size: 22px;
+}
+
+.start-polaroid-plus {
+    font-family: var(--font-body);
+    font-size: 32px;
+    font-weight: 300;
+    line-height: 1;
+}
+
+.start-polaroid-date {
+    position: absolute;
+    bottom: 12px;
+    left: 16px;
+    font-family: var(--font-hand);
+    font-size: 22px;
+    color: var(--text);
+}
+
+.start-ticket {
+    top: 64px;
+    right: 70px;
+    width: 230px;
+    transform: rotate(6deg);
+}
+
+.start-ticket .ticket-body {
+    gap: 4px;
+    padding: 16px 18px;
+}
+
+.start-ticket .ticket-label {
+    font-size: 10px;
+}
+
+.start-ticket .ticket-title {
+    font-family: var(--font-hand);
+    font-size: 30px;
+    font-weight: 400;
+    line-height: 1;
+    color: var(--border-strong);
+}
+
+.start-ticket .ticket-date {
+    margin-top: 0;
+    font-size: 12px;
+}
+
+.start-ticket .ticket-stub {
+    width: 52px;
+}
+
+.start-ticket .ticket-stub span {
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.start-sticker {
+    right: 150px;
+    bottom: 70px;
+    width: 96px;
+    height: 96px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border: 2px dashed var(--border-strong);
+    border-radius: var(--radius-pill);
+    background-color: var(--surface);
+    color: var(--text-muted);
+    font-family: var(--font-hand);
+    font-size: 22px;
+    line-height: 1.1;
+    transform: rotate(-10deg);
+}
+
+.start-hashtag {
+    left: 150px;
+    bottom: 64px;
+    font-family: var(--font-hand);
+    font-size: 28px;
+    color: var(--deco-pen);
+    transform: rotate(-5deg);
+}

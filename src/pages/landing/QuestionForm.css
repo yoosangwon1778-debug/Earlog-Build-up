@@ -1,0 +1,71 @@
+/* 랜딩 2 · 6. "오늘 뭐 들었어?" 입력창 + 분위기 칩 (히어로 · 시작하기에서 같이 씀) */
+.question-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 520px;
+}
+
+.question-label {
+    font-family: var(--font-hand);
+    font-size: 32px;
+    line-height: 1.2;
+    color: var(--accent-text);
+}
+
+.question-field {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 72px;
+    padding: 0 12px 0 24px;
+    border-radius: var(--radius-lg);
+    background-color: var(--surface);
+    box-shadow: 0 0 0 2px var(--text), var(--shadow-field);
+}
+
+.question-field:focus-within {
+    box-shadow: 0 0 0 2px var(--accent), var(--shadow-field);
+}
+
+.question-field input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    outline: none;
+    background: none;
+    font: inherit;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.question-field input::placeholder {
+    color: var(--text-muted);
+    font-weight: 400;
+}
+
+.question-field .btn {
+    flex: none;
+    height: 50px;
+    border-radius: var(--radius-md);
+    font-size: 16px;
+}
+
+.question-moods {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.question-moods .chip-filter {
+    height: 34px;
+    padding: 0 14px;
+    border-color: var(--border-strong);
+    font-weight: 700;
+}
+
+.question-moods .chip-filter.is-selected {
+    background-color: var(--chip-on);
+    border-color: var(--chip-on);
+}

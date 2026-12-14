@@ -1,0 +1,56 @@
+/* 랜딩 2. 히어로: 큰 제목 · "오늘 뭐 들었어?" 입력창 · 버튼 + 오른쪽 콜라주 */
+.landing-hero {
+    padding: 40px 0 88px;
+}
+
+.landing-hero-inner {
+    display: grid;
+    grid-template-columns: 1fr 640px;
+    align-items: center;
+    gap: 40px;
+}
+
+.landing-hero-text {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.landing-hero-text h1 {
+    font-size: 62px;
+    font-weight: 900;
+    line-height: 1.18;
+    letter-spacing: -2px;
+}
+
+.landing-hero-desc {
+    max-width: 27em;
+    font-size: 19px;
+    line-height: 1.7;
+    color: var(--text-2);
+}
+
+.landing-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 16px;
+}
+
+.landing-hero-actions .btn {
+    height: 54px;
+    padding: 0 26px;
+    font-size: 16px;
+}
+
+.landing-hero-login {
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+.landing-hero-note {
+    flex-basis: 100%;
+    font-size: 14px;
+    color: var(--text-muted);
+}

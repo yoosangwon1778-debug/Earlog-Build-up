@@ -1,0 +1,56 @@
+/* 랜딩 6. 오늘 들은 노래, 남겨 볼까요?: 모눈종이 카드 + 입력창 */
+.landing-start {
+    padding: 0 0 120px;
+}
+
+.landing-start-card {
+    position: relative;
+    overflow: hidden;
+    padding: 80px 64px 88px;
+    border-radius: 32px;
+    background-color: var(--surface);
+    background-image:
+        linear-gradient(var(--deco-grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--deco-grid) 1px, transparent 1px);
+    background-size: 28px 28px;
+    box-shadow: var(--shadow-board);
+}
+
+.landing-start-content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+    text-align: center;
+}
+
+.landing-start-hand {
+    font-family: var(--font-hand);
+    font-size: 34px;
+    color: var(--accent-text);
+}
+
+.landing-start-content h2 {
+    font-size: 48px;
+    font-weight: 900;
+    letter-spacing: -1.5px;
+}
+
+.landing-start-highlight {
+    background: linear-gradient(transparent 60%, var(--deco-highlight) 60%);
+}
+
+.landing-start-content p {
+    font-size: 18px;
+    color: var(--text-2);
+}
+
+.landing-start-content .question-form {
+    width: 560px;
+    max-width: none;
+}
+
+.landing-start-content .question-field input {
+    font-size: 18px;
+}

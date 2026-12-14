@@ -1,0 +1,51 @@
+.signup-steps {
+  --step-dash: #B9B0E8;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.signup-step {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 15px;
+  color: var(--text-sub);
+}
+
+.signup-step.is-now {
+  color: var(--text-2);
+}
+
+.signup-num {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  border: 2px dashed var(--step-dash);
+  box-sizing: border-box;
+  color: var(--accent);
+  font-family: var(--font-num);
+  font-size: 14px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.is-now .signup-num {
+  background: var(--accent);
+  border: none;
+  color: var(--invert-text);
+}
+
+.signup-here {
+  margin-left: 6px;
+  font-family: var(--font-hand);
+  font-size: 26px;
+  color: var(--mood-flutter-a);
+  transform: rotate(-3deg);
+}

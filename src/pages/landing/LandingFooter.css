@@ -1,0 +1,19 @@
+/* 랜딩 7. 푸터: 로고 + 프로젝트 문구 (이것만 화면 양 끝 정렬) */
+.landing-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 28px 64px;
+    background-color: var(--surface);
+}
+
+.landing-footer img {
+    display: block;
+    width: 88px;
+    height: 29px;
+}
+
+.landing-footer p {
+    font-size: 13px;
+    color: var(--text-muted);
+}
