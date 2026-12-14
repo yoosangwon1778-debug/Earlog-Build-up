@@ -3,6 +3,7 @@
   display: flex;
   flex-wrap: wrap;
   background: var(--bg);
+  --font-hand: 'Nanum Pen Script', cursive;
 }
 
 .auth-intro {
@@ -16,6 +17,9 @@
   gap: 40px;
   position: relative;
   overflow: hidden;
+}
+.auth-intro > :not(.auth-rings){
+    position: relative;
 }
 
 .auth-main {
@@ -37,3 +41,24 @@
   flex-direction: column;
   gap: 28px;
 }
+
+.auth-rings {
+  --ring-a: #F1EFF8;
+  --ring-b: #EAE6F6;
+  position: absolute;
+  right: -120px;
+  top: 50%;
+  margin-top: -320px;
+  width: 640px;
+  height: 640px;
+  border-radius: var(--radius-pill);
+  background: radial-gradient(circle,
+    var(--bg) 0 40px,
+    var(--accent-soft) 41px 60px,
+    var(--ring-a) 61px 100px,
+    var(--ring-b) 101px 160px,
+    var(--ring-a) 161px 220px,
+    var(--ring-b) 221px 280px,
+    var(--ring-a) 281px 320px);
+}
+

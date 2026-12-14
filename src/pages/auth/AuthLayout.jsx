@@ -5,6 +5,7 @@ const AuthLayout = ({ intro, children }) => {
   return (
     <div className='auth'>
       <section className='auth-intro' aria-label='Earlog 소개'>
+        <div className="auth-rings" aria-hidden='true'></div>
         {intro}
       </section>
       <main className='auth-main'>
