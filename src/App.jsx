@@ -7,12 +7,16 @@ import Artists from './pages/Artists'
 import Genres from './pages/Genres'
 import Profile from './pages/Profile'
 import AppLayout from './layouts/AppLayout'
-import Landing from './pages/Landing'  
+import Landing from './pages/Landing'
+import Login from './pages/Login'
+import Signup from './pages/Signup'
 
 const App = () => {
   return (
     <Routes>
-      <Route path='/' element={<Landing />} />     
+      <Route path='/' element={<Landing />} />
+      <Route path='/login' element={<Login />} />
+      <Route path='/signup' element={<Signup />} />
       <Route element={<AppLayout />}>
         <Route path='/calendar' element={<Calendar />} />
         <Route path='/timeline' element={<Timeline />} />
