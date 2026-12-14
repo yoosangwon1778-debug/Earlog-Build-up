@@ -1,6 +1,6 @@
 // 랜딩 5. 한 달 결산 오른쪽 꾸민 11월 달력: 테이프 · 12곡 스티커 · 4일 연속 동그라미
 import CoverArt from '../../components/CoverArt'
-import { MOODS } from '../../constants/moods'
+import { MOODS } from '../../constants/taxonomy'
 import './ReportCalendar.css'
 
 const WEEKDAYS = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT']

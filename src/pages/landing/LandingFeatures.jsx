@@ -1,6 +1,6 @@
 // 랜딩 4. 듣고, 남기고, 다시 꺼내 보는 노래들: 기능 카드 2×2
 import CoverArt from '../../components/CoverArt'
-import { MOODS } from '../../constants/moods'
+import { MOODS } from '../../constants/taxonomy'
 import './LandingFeatures.css'
 
 const FEATURES = [

@@ -1,4 +1,4 @@
-import { MOODS } from '../constants/moods'
+import { MOODS } from '../constants/taxonomy'
 import './MoodBar.css'
 
 // counts = { CALM: 5, FLUTTER: 2, ... } → 분위기 5줄 막대

@@ -1,4 +1,4 @@
-import { MOODS } from '../../constants/moods'
+import { MOODS } from '../../constants/taxonomy'
 import './MonthReport.css'
 
 const getLongestStreak = (monthRecords) => {

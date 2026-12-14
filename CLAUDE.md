@@ -9,7 +9,8 @@
 | `reference/docs/Earlog_서비스기획서.md` | 기능·화면·데이터 구조를 정할 때 |
 | `reference/docs/Earlog_디자인가이드_v2.md` | 색·글꼴·간격·컴포넌트·CSS 변수를 쓸 때 |
 | `reference/design/screens/*.png` | 화면을 만들 때 해당 번호 이미지를 열어서 보고 맞추기 |
-| `reference/design/html/*.html` | 같은 번호 화면의 코드가 있으면: **모양은 PNG**, **색·크기·간격·문구는 HTML**에서 가져옴. HTML을 그대로 복사하지 않고 React 컴포넌트 + CSS 변수로 다시 씀 (지금은 `00_landing.html`만 있음, 12/8 D7 "오늘의 질문" 버전) |
+| `reference/design/html/*.html` | 같은 번호 화면의 코드가 있으면: **모양은 PNG**, **색·크기·간격·문구는 HTML**에서 가져옴. HTML을 그대로 복사하지 않고 React 컴포넌트 + CSS 변수로 다시 씀 (랜딩 · 로그인 · 회원가입 + 12/14 앱 화면 7개) |
+| `reference/design/CHANGES_app.md` | 앱 화면(달력 · 타임라인 · 쓰기 · 상세 · 프로필 · 보관함)을 만들 때: 분류 체계 · 사이드바 버튼 · 화면별 고칠 점. 단, 장르 색은 확정 색(`--genre-…`), 분위기는 `'CALM'` + CSS 변수 형식을 유지 (12/14 결정) |
 | `reference/design/LANDING_D7.md` | 랜딩(S0)을 만들 때: 섹션 순서 · 1200px 틀 · 손글씨 글꼴 · 장식 규칙 |
 | `reference/design/plan/*.png` | 작업 순서 확인 |
 
@@ -27,6 +28,7 @@
 - 장르 타일 8개 색: **확정** (디자인 가이드 4-3 표, 10번 `--genre-…` 변수). 화면 이미지의 장르 타일 색은 쓰지 않음
 - 분위기 순서는 문서 기준: 잔잔 · 설렘 · 신남 · 집중 · 울적
 - 상황 태그: 직접 입력, **최대 3개**
+- 분류 상수(`REGIONS` · `GENRES` · `MOODS` · `MAX_TAGS` · `GENRE_COLORS`)는 `src/constants/taxonomy.js` 한 파일에서만 가져다 씀
 - 사이드바: 맨 위에 "기록 쓰기" 주 버튼(보라). 메뉴는 이미지대로(달력·타임라인·가수별·장르별), 프로필은 사이드바 아래 프로필 영역을 누르면 이동
 - 프로필 화면의 "화면 테마" 카드는 만들지 않음
 - 로고: 사이드바·로그인 `B1_tonearm_light.svg`(사이드바 132×43px), 파비콘 `A_symbol_small.svg` (`reference/logo/`). 톤암과 LP판 사이 틈이 `#FFFFFF`라서 흰 배경이 아닌 곳에 놓으면 그 색을 배경색으로 바꿈

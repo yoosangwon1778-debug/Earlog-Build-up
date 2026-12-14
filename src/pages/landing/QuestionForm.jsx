@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import Button from '../../components/Button'
 import Chip from '../../components/Chip'
-import { MOODS } from '../../constants/moods'
+import { MOODS } from '../../constants/taxonomy'
 import './QuestionForm.css'
 
 const QuestionForm = ({ id, label, defaultValue = '', placeholder = '', buttonText, showMoods = false }) => {

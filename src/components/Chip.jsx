@@ -1,5 +1,5 @@
 import React from 'react'
-import { MOODS } from '../constants/moods'
+import { MOODS } from '../constants/taxonomy'
 import './Chip.css'
 
 const Chip = ({ variant = 'default', mood, selected = false, onClick, onRemove, children }) => {

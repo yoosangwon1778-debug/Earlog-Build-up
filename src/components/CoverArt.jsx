@@ -1,5 +1,5 @@
 import React from 'react'
-import { MOODS } from '../constants/moods'
+import { MOODS } from '../constants/taxonomy'
 import './CoverArt.css'
 
 const CoverArt = ({ mood, photoUrl = '', size = 44, radius = 8, lp = true, children }) => {
