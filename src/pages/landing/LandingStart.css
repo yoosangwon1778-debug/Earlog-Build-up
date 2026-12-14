@@ -1,0 +1,59 @@
+.landing-start {
+    padding: 0 0 120px;
+}
+
+/* 모눈종이 카드: 가로줄 + 세로줄 배경 2개를 28px마다 반복 */
+.landing-start-card {
+    position: relative;
+    overflow: hidden;
+    padding: 80px 64px 88px;
+    border-radius: 32px;
+    background-color: var(--surface);
+    background-image:
+        linear-gradient(var(--deco-grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--deco-grid) 1px, transparent 1px);
+    background-size: 28px 28px;
+    box-shadow: var(--shadow-board);
+}
+
+/* 가운데 글 + 입력창 (장식보다 위) */
+.landing-start-content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+    text-align: center;
+}
+
+.landing-start-hand {
+    font-family: var(--font-hand);
+    font-size: 34px;
+    color: var(--accent-text);
+}
+
+.landing-start-content h2 {
+    font-size: 48px;
+    font-weight: 900;
+    letter-spacing: -1.5px;
+}
+
+/* 형광펜: 아래 40%만 노랗게 */
+.landing-start-highlight {
+    background: linear-gradient(transparent 60%, var(--deco-highlight) 60%);
+}
+
+.landing-start-content p {
+    font-size: 18px;
+    color: var(--text-2);
+}
+
+/* 히어로와 같은 입력창, 폭만 560px */
+.landing-start-content .question-form {
+    width: 560px;
+    max-width: none;
+}
+
+.landing-start-content .question-field input {
+    font-size: 18px;
+}

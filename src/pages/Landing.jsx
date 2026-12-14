@@ -3,6 +3,7 @@ import LandingHero from './landing/LandingHero'
 import LandingWeek from './landing/LandingWeek'
 import LandingFeatures from './landing/LandingFeatures'
 import LandingReport from './landing/LandingReport'
+import LandingStart from './landing/LandingStart'
 import './Landing.css'
 
 const Landing = () => {
@@ -14,7 +15,7 @@ const Landing = () => {
                 <LandingWeek />
                 <LandingFeatures />
                 <LandingReport />
-                {/* 시작하기 순서로 채움 */}
+                <LandingStart />
             </main>
         </div>
     )

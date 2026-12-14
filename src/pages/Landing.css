@@ -19,6 +19,7 @@
     --shadow-paper: 0 30px 60px rgba(30, 29, 51, .12);
     --shadow-cell: 0 6px 12px rgba(30, 29, 51, .12);
     --shadow-sticker: 0 10px 20px rgba(91, 63, 217, .3);
+    --shadow-board: 0 24px 60px rgba(30, 29, 51, .08);
 
     min-height: 100vh;
     background-color: var(--bg);
