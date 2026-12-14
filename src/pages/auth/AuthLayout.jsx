@@ -1,7 +1,7 @@
 import React from 'react'
 import './AuthLayout.css'
 
-const AuthLayout = ({ intro, children }) => {
+const AuthLayout = ({ intro, compact = false, children }) => {
   return (
     <div className='auth'>
       <section className='auth-intro' aria-label='Earlog 소개'>
@@ -9,7 +9,7 @@ const AuthLayout = ({ intro, children }) => {
         {intro}
       </section>
       <main className='auth-main'>
-        <div className='auth-box'>
+        <div className={`auth-box${compact ? ' auth-box-compact' : ''}`}>
           {children}
         </div>
       </main>

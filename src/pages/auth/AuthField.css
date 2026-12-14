@@ -21,3 +21,13 @@
   background: var(--field);
   box-sizing: border-box;
 }
+
+.auth-input.is-error {
+  border: 1.5px solid var(--danger);
+}
+
+.auth-error {
+  margin: 0;
+  font-size: 13px;
+  color: var(--danger);
+}

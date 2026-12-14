@@ -30,3 +30,54 @@
 .login-cover:nth-child(even) {
   margin-top: 24px;
 }
+
+.login-covers {
+  position: relative;
+}
+
+.login-tape {
+  position: absolute;
+  top: -10px;
+  width: 64px;
+  height: 20px;
+}
+
+.tape-purple {
+  left: 16px;
+  background: rgba(165, 139, 255, 0.6);
+  transform: rotate(-6deg);
+}
+
+.tape-yellow {
+  left: 18px;
+  background: rgba(255, 214, 120, 0.8);
+  transform: rotate(5deg);
+}
+
+.login-sticker {
+  position: absolute;
+  left: 392px;
+  top: -34px;
+  width: 74px;
+  height: 74px;
+  border-radius: var(--radius-pill);
+  background: var(--mood-calm-a);
+  color: var(--invert-text);
+  font-family: var(--font-hand);
+  font-size: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(12deg);
+  box-shadow: 0 0 0 4px var(--surface), 0 10px 20px rgba(31, 38, 96, 0.25);
+}
+
+.login-caption {
+  margin-top: -18px;
+  font-family: var(--font-hand);
+  font-size: 26px;
+  color: var(--accent);
+  transform: rotate(-2deg);
+  transform-origin: left center;
+  align-self: flex-start;
+}

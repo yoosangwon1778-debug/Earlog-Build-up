@@ -108,3 +108,10 @@
   font-weight: 700;
   text-decoration: none;
 }
+
+.auth-box-compact {
+    gap: 24px;
+}
+.auth-box-compact .auth-form {
+    gap: 14px;
+}
