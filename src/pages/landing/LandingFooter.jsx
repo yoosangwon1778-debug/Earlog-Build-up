@@ -1,7 +1,7 @@
+// 랜딩 7. 푸터: 로고 + 프로젝트 문구 (이것만 화면 양 끝 정렬)
 import logo from '../../assets/logo.svg'
 import './LandingFooter.css'
 
-// 푸터만 1200px 틀(.landing-container) 없이 화면 양 끝 정렬
 const LandingFooter = () => {
     return (
         <footer className='landing-footer'>

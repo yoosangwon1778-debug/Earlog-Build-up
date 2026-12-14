@@ -1,3 +1,4 @@
+// 랜딩 2. 히어로: 큰 제목 · "오늘 뭐 들었어?" 입력창 · 버튼 + 오른쪽 콜라주
 import { Link } from 'react-router-dom'
 import Button from '../../components/Button'
 import QuestionForm from './QuestionForm'

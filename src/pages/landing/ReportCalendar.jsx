@@ -1,9 +1,9 @@
+// 랜딩 5. 한 달 결산 오른쪽 꾸민 11월 달력: 테이프 · 12곡 스티커 · 4일 연속 동그라미
 import CoverArt from '../../components/CoverArt'
 import { MOODS } from '../../constants/moods'
 import './ReportCalendar.css'
 
 const WEEKDAYS = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT']
-// 2026년 11월 1일은 일요일 → 앞 빈칸 없이 1일부터
 const DAYS = Array.from({ length: 30 }, (_, i) => i + 1)
 
 const ReportCalendar = ({ records, today, count }) => {
@@ -63,7 +63,6 @@ const ReportCalendar = ({ records, today, count }) => {
                     )
                 })}
 
-                {/* 16~19일 분홍 펜 동그라미 */}
                 <svg className='report-cal-circle' width='306' height='90' viewBox='0 0 300 90' preserveAspectRatio='none'>
                     <path d='M14 50 C 8 16, 120 6, 260 10 C 300 14, 298 72, 250 80 C 150 90, 40 88, 16 66 C 8 58, 10 40, 26 30' />
                 </svg>

@@ -1,7 +1,7 @@
+// 랜딩 6. 시작하기 카드 둘레 장식: 빈 폴라로이드 · ??? 티켓 · 스티커 · 해시태그
 import TicketCard from './TicketCard'
 import './StartDecor.css'
 
-// 시작하기 카드 둘레 장식: 아직 비어 있는 "오늘" 기록
 const StartDecor = () => {
     return (
         <div className='start-decor' aria-hidden='true'>

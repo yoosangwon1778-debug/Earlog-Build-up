@@ -1,8 +1,8 @@
+/* 랜딩 5. 한 달이 지나면, 이런 게 남아요: 숫자 3개 · 분위기 막대 + 오른쪽 11월 달력 */
 .landing-report {
     padding: 24px 0 120px;
 }
 
-/* 왼쪽 글 | 오른쪽 달력 590px */
 .landing-report-inner {
     display: grid;
     grid-template-columns: 1fr 590px;
@@ -16,7 +16,6 @@
     gap: 26px;
 }
 
-/* 파란 띠 손글씨 라벨 */
 .landing-report-label {
     align-self: flex-start;
     padding: 2px 16px;
@@ -40,7 +39,6 @@
     color: var(--text-2);
 }
 
-/* 숫자 3개: 숫자가 위, 설명이 아래 */
 .landing-report-stats {
     display: flex;
     gap: 40px;
@@ -70,7 +68,6 @@
     color: var(--accent-text);
 }
 
-/* 분위기 막대 카드 */
 .landing-report-card {
     display: flex;
     flex-direction: column;

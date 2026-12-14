@@ -1,3 +1,4 @@
+// 랜딩 2 · 6. "오늘 뭐 들었어?" 입력창 + 분위기 칩 (히어로 · 시작하기에서 같이 씀)
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import Button from '../../components/Button'
@@ -5,7 +6,6 @@ import Chip from '../../components/Chip'
 import { MOODS } from '../../constants/moods'
 import './QuestionForm.css'
 
-// 랜딩의 "오늘 뭐 들었어?" 입력창. 실제로 저장하지 않고 회원가입으로 보냄
 const QuestionForm = ({ id, label, defaultValue = '', placeholder = '', buttonText, showMoods = false }) => {
     const navigate = useNavigate()
     const [mood, setMood] = useState('CALM')

@@ -1,9 +1,9 @@
+/* 랜딩 2. 히어로 오른쪽 콜라주: 폴라로이드 · 티켓 · 잔잔 스티커 · 해시태그 · 화살표 */
 .hero-decor {
     position: relative;
     height: 600px;
 }
 
-/* 폴라로이드 사진 */
 .hero-polaroid {
     position: absolute;
     left: 40px;
@@ -61,7 +61,6 @@
     transform: rotate(4deg);
 }
 
-/* 티켓 */
 .hero-ticket {
     position: absolute;
     right: 0;
@@ -69,7 +68,6 @@
     transform: rotate(5deg);
 }
 
-/* 잔잔 스티커 */
 .hero-sticker {
     position: absolute;
     left: 360px;
@@ -99,7 +97,6 @@
     opacity: .85;
 }
 
-/* 손글씨 · 화살표 */
 .hero-hashtag {
     position: absolute;
     left: 40px;

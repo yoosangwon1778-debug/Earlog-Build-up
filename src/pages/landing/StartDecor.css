@@ -1,9 +1,8 @@
-/* 장식은 카드(.landing-start-card) 기준으로 놓음 */
+/* 랜딩 6. 시작하기 카드 둘레 장식: 빈 폴라로이드 · ??? 티켓 · 스티커 · 해시태그 */
 .start-decor > * {
     position: absolute;
 }
 
-/* 왼쪽 위 빈 폴라로이드 */
 .start-polaroid {
     top: 70px;
     left: 64px;
@@ -53,7 +52,6 @@
     color: var(--text);
 }
 
-/* 오른쪽 위 "???" 티켓: 히어로 티켓보다 작게 */
 .start-ticket {
     top: 64px;
     right: 70px;
@@ -92,7 +90,6 @@
     letter-spacing: 2px;
 }
 
-/* 오른쪽 아래 점선 스티커 */
 .start-sticker {
     right: 150px;
     bottom: 70px;
@@ -112,7 +109,6 @@
     transform: rotate(-10deg);
 }
 
-/* 왼쪽 아래 분홍 해시태그 */
 .start-hashtag {
     left: 150px;
     bottom: 64px;

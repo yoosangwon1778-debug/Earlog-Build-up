@@ -1,8 +1,8 @@
+// 랜딩 3. 이번 주, 이렇게 남았어요: 커버 4장 + 오늘은? 빈칸
 import CoverCard from '../../components/CoverCard'
 import { MOODS } from '../../constants/moods'
 import './LandingWeek.css'
 
-// 랜딩 예시 데이터 (로그인 뒤 기록과 연결하지 않음)
 const WEEK_SONGS = [
     { date: '11.16', title: '무릎', artist: '아이유', mood: 'CALM' },
     { date: '11.17', title: 'Supernova', artist: 'aespa', mood: 'EXCITED' },

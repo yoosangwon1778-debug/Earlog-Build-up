@@ -1,4 +1,4 @@
-/* 종이처럼 살짝 기운 흰 달력 */
+/* 랜딩 5. 한 달 결산 오른쪽 꾸민 11월 달력: 테이프 · 12곡 스티커 · 4일 연속 동그라미 */
 .report-cal {
     position: relative;
     padding: 34px 34px 30px;
@@ -8,7 +8,6 @@
     transform: rotate(1.5deg);
 }
 
-/* 위 가운데 노란 테이프 */
 .report-cal-tape {
     position: absolute;
     top: -15px;
@@ -19,7 +18,6 @@
     transform: rotate(-3deg);
 }
 
-/* 왼쪽 위 "12 곡 기록" 동그라미 스티커 */
 .report-cal-sticker {
     position: absolute;
     top: -28px;
@@ -49,7 +47,6 @@
     font-size: 20px;
 }
 
-/* 2026. 11 + 손글씨 */
 .report-cal-head {
     display: flex;
     justify-content: space-between;
@@ -58,7 +55,7 @@
 }
 
 .report-cal-month {
-    padding-left: 52px; /* 스티커 자리 비우기 */
+    padding-left: 52px;
     font-family: var(--font-num);
     font-size: 30px;
     font-weight: 700;
@@ -71,7 +68,6 @@
     color: var(--accent-text);
 }
 
-/* 분위기 색 범례 */
 .report-cal-legend {
     display: flex;
     gap: 12px;
@@ -92,7 +88,6 @@
     border-radius: 3px;
 }
 
-/* 요일 + 날짜 칸: 64px 7칸, 사이 8px */
 .report-cal-weekdays,
 .report-cal-grid {
     display: grid;
@@ -120,7 +115,6 @@
     position: relative;
 }
 
-/* 기록한 날(CoverArt) · 빈 날 공통 */
 .report-cal-grid .cover-art {
     box-shadow: var(--shadow-cell);
     color: var(--invert-text);
@@ -144,7 +138,6 @@
     font-weight: 700;
 }
 
-/* 오늘 칸: 보라 안쪽 테두리 + 가운데 숫자 · 손글씨 */
 .report-cal-today {
     display: flex;
     flex-direction: column;
@@ -165,7 +158,6 @@
     line-height: 1;
 }
 
-/* 분홍 펜 장식 */
 .report-cal-circle,
 .report-cal-streak {
     position: absolute;

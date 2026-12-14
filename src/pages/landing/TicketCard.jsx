@@ -1,7 +1,7 @@
+// 랜딩 2 · 6. NOW PLAYING 티켓 (히어로 밤편지 No.12 · 시작하기 ??? No.13)
 import { MOODS } from '../../constants/moods'
 import './TicketCard.css'
 
-// NOW PLAYING 티켓. 히어로(밤편지 No.12)와 시작하기(??? No.13)에서 씀
 const TicketCard = ({ title, meta, date, no, mood = 'CALM', className = '' }) => {
     const moodInfo = MOODS.find((m) => m.id === mood) || MOODS[0]
 

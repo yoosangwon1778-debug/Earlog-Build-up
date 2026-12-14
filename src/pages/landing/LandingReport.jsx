@@ -1,14 +1,13 @@
+// 랜딩 5. 한 달이 지나면, 이런 게 남아요: 숫자 3개 · 분위기 막대 + 오른쪽 11월 달력
 import MoodBar from '../../components/MoodBar'
 import ReportCalendar from './ReportCalendar'
 import './LandingReport.css'
 
-// 랜딩 예시: 11월에 기록한 날 → 분위기 (12일)
 const NOV_RECORDS = {
     1: 'CALM', 2: 'FLUTTER', 4: 'EXCITED', 7: 'CALM', 8: 'FOCUS', 10: 'GLOOMY',
     13: 'CALM', 14: 'FLUTTER', 16: 'CALM', 17: 'EXCITED', 18: 'FOCUS', 19: 'CALM',
 }
 
-// 분위기 막대 숫자는 기록에서 세기 (따로 적지 않음)
 const moodCounts = {}
 Object.values(NOV_RECORDS).forEach((mood) => {
     moodCounts[mood] = (moodCounts[mood] || 0) + 1

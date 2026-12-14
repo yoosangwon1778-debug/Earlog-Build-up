@@ -1,3 +1,4 @@
+// 랜딩 1. 헤더: 로고 + 기능 · 월간 리포트 · 로그인 · 무료로 시작하기
 import { Link } from 'react-router-dom'
 import Button from '../../components/Button'
 import logo from '../../assets/logo.svg'

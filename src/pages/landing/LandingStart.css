@@ -1,8 +1,8 @@
+/* 랜딩 6. 오늘 들은 노래, 남겨 볼까요?: 모눈종이 카드 + 입력창 */
 .landing-start {
     padding: 0 0 120px;
 }
 
-/* 모눈종이 카드: 가로줄 + 세로줄 배경 2개를 28px마다 반복 */
 .landing-start-card {
     position: relative;
     overflow: hidden;
@@ -16,7 +16,6 @@
     box-shadow: var(--shadow-board);
 }
 
-/* 가운데 글 + 입력창 (장식보다 위) */
 .landing-start-content {
     position: relative;
     display: flex;
@@ -38,7 +37,6 @@
     letter-spacing: -1.5px;
 }
 
-/* 형광펜: 아래 40%만 노랗게 */
 .landing-start-highlight {
     background: linear-gradient(transparent 60%, var(--deco-highlight) 60%);
 }
@@ -48,7 +46,6 @@
     color: var(--text-2);
 }
 
-/* 히어로와 같은 입력창, 폭만 560px */
 .landing-start-content .question-form {
     width: 560px;
     max-width: none;

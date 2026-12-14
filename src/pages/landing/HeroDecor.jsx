@@ -1,7 +1,7 @@
+// 랜딩 2. 히어로 오른쪽 콜라주: 폴라로이드 · 티켓 · 잔잔 스티커 · 해시태그 · 화살표
 import TicketCard from './TicketCard'
 import './HeroDecor.css'
 
-// 히어로 오른쪽 스크랩북 콜라주. 장식이라 전체를 그림 하나로 읽게 함
 const HeroDecor = () => {
     return (
         <div

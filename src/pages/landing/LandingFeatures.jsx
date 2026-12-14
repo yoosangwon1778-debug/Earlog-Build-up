@@ -1,8 +1,8 @@
+// 랜딩 4. 듣고, 남기고, 다시 꺼내 보는 노래들: 기능 카드 2×2
 import CoverArt from '../../components/CoverArt'
 import { MOODS } from '../../constants/moods'
 import './LandingFeatures.css'
 
-// 기능 카드 4장: 커버 색 = 분위기 색, 손글씨 색 = 그 분위기의 진한 색(b)
 const FEATURES = [
     {
         mood: 'EXCITED',
