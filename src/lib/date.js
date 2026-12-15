@@ -43,3 +43,16 @@ export const formatHeadDate = (date) => {
   const d = String(date.getDate()).padStart(2, '0')
   return `${date.getFullYear()}. ${m}. ${d} ${DAY_EN[date.getDay()]}`
 }
+
+export const getWeekStart = (date) => {
+  const start = new Date(date)
+  start.setDate(date.getDate() - date.getDay())
+  return start
+}
+
+export const formatWeekRange = (start) => {
+  const end = new Date(start)
+  end.setDate(start.getDate() + 6)
+  const md = (d) => `${d.getMonth() + 1}.${String(d.getDate()).padStart(2, '0')}`
+  return `${md(start)} – ${md(end)}`
+}

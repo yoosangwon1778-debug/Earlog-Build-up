@@ -11,11 +11,11 @@ export const GENRES = ['발라드', '댄스', '힙합', 'R&B', '인디', '록', 
 
 // 순서 고정: 잔잔 → 설렘 → 신남 → 집중 → 울적
 export const MOODS = [
-  { id: 'CALM', label: '잔잔', a: 'var(--mood-calm-a)', b: 'var(--mood-calm-b)' },
-  { id: 'FLUTTER', label: '설렘', a: 'var(--mood-flutter-a)', b: 'var(--mood-flutter-b)' },
-  { id: 'EXCITED', label: '신남', a: 'var(--mood-excited-a)', b: 'var(--mood-excited-b)' },
-  { id: 'FOCUS', label: '집중', a: 'var(--mood-focus-a)', b: 'var(--mood-focus-b)' },
-  { id: 'GLOOMY', label: '울적', a: 'var(--mood-gloomy-a)', b: 'var(--mood-gloomy-b)' },
+  { id: 'CALM', label: '잔잔', a: 'var(--mood-calm-a)', b: 'var(--mood-calm-b)', soft: 'var(--mood-calm-soft)', ink: 'var(--mood-calm-ink)' },
+  { id: 'FLUTTER', label: '설렘', a: 'var(--mood-flutter-a)', b: 'var(--mood-flutter-b)', soft: 'var(--mood-flutter-soft)', ink: 'var(--mood-flutter-ink)' },
+  { id: 'EXCITED', label: '신남', a: 'var(--mood-excited-a)', b: 'var(--mood-excited-b)', soft: 'var(--mood-excited-soft)', ink: 'var(--mood-excited-ink)' },
+  { id: 'FOCUS', label: '집중', a: 'var(--mood-focus-a)', b: 'var(--mood-focus-b)', soft: 'var(--mood-focus-soft)', ink: 'var(--mood-focus-ink)' },
+  { id: 'GLOOMY', label: '울적', a: 'var(--mood-gloomy-a)', b: 'var(--mood-gloomy-b)', soft: 'var(--mood-gloomy-soft)', ink: 'var(--mood-gloomy-ink)' },
 ]
 
 export const MAX_TAGS = 3

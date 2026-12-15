@@ -1,0 +1,93 @@
+.record-card {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 16px 20px 16px 16px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.record-card-day {
+  flex: 0 0 56px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.record-card-num {
+  font-family: var(--font-num);
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.record-card-week {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.record-card-cover {
+  flex: 0 0 150px;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-cover);
+}
+
+.record-card-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.record-card-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.record-card-chips .chip {
+  height: 26px;
+  padding: 0 11px;
+  font-size: 12px;
+}
+
+.record-card-song {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  line-height: 1.4;
+}
+
+.record-card-artist {
+  margin: 0;
+  font-size: 15px;
+  color: var(--text-sub);
+}
+
+.record-card-story {
+  margin: 4px 0 0;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--text-2);
+}
+
+.record-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.record-card-arrow {
+  flex-shrink: 0;
+  color: var(--text-muted);
+}
+
+.record-card-tags .chip {
+  height: auto;
+}

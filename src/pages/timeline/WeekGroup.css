@@ -1,0 +1,23 @@
+.week-group {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.week-group-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.week-group-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.week-group-range {
+  font-family: var(--font-num);
+  font-size: 13px;
+  color: var(--text-muted);
+}
