@@ -1,4 +1,5 @@
 const DAY_NAMES = ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일']
+const DAY_EN = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT']
 
 export const toDateKey = (date) => {
   const y = date.getFullYear()
@@ -30,4 +31,15 @@ export const getMonthCells = (year, month) => {
     })
   }
   return cells
+}
+
+export const fromDateKey = (key) => {
+  const [y, m, d] = key.split('-').map(Number)
+  return new Date(y, m - 1, d)
+}
+
+export const formatHeadDate = (date) => {
+  const m = String(date.getMonth() + 1).padStart(2, '0')
+  const d = String(date.getDate()).padStart(2, '0')
+  return `${date.getFullYear()}. ${m}. ${d} ${DAY_EN[date.getDay()]}`
 }

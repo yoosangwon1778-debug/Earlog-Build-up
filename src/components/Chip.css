@@ -10,20 +10,26 @@
     font-size: 13px;
     font-weight: 500;
 }
+
 .chip-dot {
     width: 8px;
     height: 8px;
     border-radius: 50%;
 }
+
 .chip-tag {
     padding: 0;
     background-color: transparent;
     color: var(--accent-text);
 }
+
 .chip-tag.is-removable {
+    height: 34px;
+    gap: 2px;
     padding: 0 8px 0 12px;
     background-color: var(--accent-soft);
 }
+
 .chip-remove {
     background: none;
     border: 0;
@@ -31,6 +37,7 @@
     font-size: 15px;
     cursor: pointer;
 }
+
 .chip-filter {
     height: 40px;
     padding: 0 18px;
@@ -39,9 +46,10 @@
     font-size: 14px;
     cursor: pointer;
 }
+
 .chip-filter.is-selected {
     background-color: var(--invert-bg);
     border-color: var(--invert-bg);
     color: var(--invert-text);
     font-weight: 700;
-}	
+}
