@@ -10,6 +10,7 @@ import AppLayout from './layouts/AppLayout'
 import Landing from './pages/Landing'
 import Login from './pages/Login'
 import Signup from './pages/Signup'
+import Detail from './pages/Detail'
 
 const App = () => {
   return (
@@ -24,6 +25,7 @@ const App = () => {
         <Route path='/artists' element={<Artists />} />
         <Route path='/genres' element={<Genres />} />
         <Route path='/profile' element={<Profile />} />
+        <Route path='/record/:date' element={<Detail />} />
       </Route>
     </Routes>
   )

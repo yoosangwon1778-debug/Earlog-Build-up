@@ -1,0 +1,26 @@
+.detail-photo {
+    position: relative;
+    overflow: hidden;
+    height: 420px;
+    padding: 18px;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-hero);
+    display: flex;
+    align-items: flex-end;
+}
+
+.detail-photo-lp {
+    position: absolute;
+    top: -110px;
+    right: -110px;
+}
+
+.detail-photo-label {
+    position: relative;
+    padding: 6px 12px;
+    border-radius: var(--radius-pill);
+    background-color: var(--on-cover);
+    color: var(--invert-text);
+    font-size: 13px;
+    font-weight: 500;
+}

@@ -1,0 +1,67 @@
+.delete-overlay {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 100;
+    background-color: var(--overlay);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.delete-modal {
+    width: 420px;
+    padding: 28px;
+    border-radius: var(--radius-xl);
+    background-color: var(--surface);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.delete-preview {
+    margin-bottom: 16px;
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.delete-preview-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.delete-preview-song {
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.delete-preview-sub {
+    font-size: 13px;
+    color: var(--text-sub);
+}
+
+.delete-title {
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.delete-desc {
+    font-size: 14px;
+    color: var(--text-sub);
+}
+
+.delete-actions {
+    margin-top: 12px;
+    display: flex;
+    gap: 10px;
+}
+
+.delete-actions .btn {
+    flex: 1;
+}

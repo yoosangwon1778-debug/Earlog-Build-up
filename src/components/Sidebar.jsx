@@ -32,7 +32,7 @@ const Sidebar = () => {
       </nav>
 
       <div className="sidebar-bottom">
-      <Link to={`/records/${recent.date}`} className='recent-card'>
+      <Link to={`/record/${recent.date}`} className='recent-card'>
       <CoverArt mood={recent.mood} photoUrl={recent.photoUrl} size={44} lp={false} />
       <div>
         <p className="recent-label">최근 기록 · {recent.date.slice(5).replace('-','.')}</p>

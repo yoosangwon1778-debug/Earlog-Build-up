@@ -6,6 +6,7 @@ import { records } from '../data/records'
 import MonthReport from './calendar/MonthReport'
 import { toDateKey, toMonthKey } from '../lib/date'
 import CalendarGrid from './calendar/CalendarGrid'
+import { useLocation } from 'react-router-dom'
 import './Calendar.css'
 
 const VIEWS = [
@@ -15,8 +16,9 @@ const VIEWS = [
 
 const Calendar = () => {
   const today = new Date()
-  const [year, setYear] = useState(today.getFullYear())
-  const [month, setMonth] = useState(today.getMonth() + 1)
+  const location = useLocation()
+  const [year, setYear] = useState(location.state?.year || today.getFullYear())
+  const [month, setMonth] = useState(location.state?.month || today.getMonth() + 1)
   const yesterday = new Date(today)
   yesterday.setDate(today.getDate() - 1)
   const yesterdayRecord = records.find((r) => r.date === toDateKey(yesterday))
@@ -50,7 +52,7 @@ const Calendar = () => {
         <YesterdayCard record={yesterdayRecord} date={yesterday} />
         <MonthReport month={month} monthRecords={monthRecords} />
       </div>
-            <CalendarGrid year={year} month={month} monthRecords={monthRecords} todayKey={toDateKey(today)} />
+      <CalendarGrid year={year} month={month} monthRecords={monthRecords} todayKey={toDateKey(today)} />
     </div>
   )
 }

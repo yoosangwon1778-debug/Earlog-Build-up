@@ -1,0 +1,49 @@
+.other-records {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.other-records-title {
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.other-records-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.other-record {
+    flex: 0 1 280px;
+    padding: 12px;
+    border: 1px solid var(--border-subtle);
+    border-radius: 16px;
+    background-color: var(--surface);
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.other-record-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.other-record-song {
+    font-size: 15px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.other-record-sub {
+    font-family: var(--font-num);
+    font-size: 13px;
+    color: var(--text-muted);
+}
