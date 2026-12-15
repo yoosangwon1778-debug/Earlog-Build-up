@@ -1,0 +1,36 @@
+.top-artists {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    list-style: none;
+}
+
+.top-artist {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.top-artist-rank {
+    width: 20px;
+    font-family: var(--font-num);
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--accent-text);
+}
+
+.top-artist .cover-art {
+    flex-shrink: 0;
+}
+
+.top-artist-name {
+    flex: 1;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.top-artist-count {
+    font-family: var(--font-num);
+    font-size: 14px;
+    color: var(--text-sub);
+}

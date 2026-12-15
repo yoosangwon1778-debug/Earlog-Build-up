@@ -1,8 +1,62 @@
 import React from 'react'
+import { records } from '../data/records'
+import ProfileHead from './profile/ProfileHead'
+import { MOODS } from '../constants/taxonomy'
+import { getStreaks, countBy } from '../lib/stats'
+import StatCards from './profile/StatCards'
+import TopArtists from './profile/TopArtists'
+import MoodSpread from './profile/MoodSpread'
+import TopGenres from './profile/TopGenres'
+import './Profile.css'
+
+const NICKNAME = '상원'
+const EMAIL = 'sw@example.com'
 
 const Profile = () => {
+  const firstDate = records.map((r) => r.date).toSorted()[0]
+  const since = firstDate
+    ? `${firstDate.slice(0, 4)}년 ${Number(firstDate.slice(5, 7))}월부터`
+    : ''
+
+  const streaks = getStreaks(records)
+  const moodCounts = countBy(records, 'mood')
+  const topMood = MOODS.reduce(
+    (top, m) => ((moodCounts[m.id] || 0) > (moodCounts[top.id] || 0) ? m : top),
+    MOODS[0]
+  )
+  const artistCounts = countBy(records, 'artist')
+  const topArtists = Object.entries(artistCounts)
+    .toSorted((a, b) => b[1] - a[1])
+    .slice(0, 5)
+    .map(([name, count]) => ({
+      name,
+      count,
+      mood: records.find((r) => r.artist === name).mood,
+    }))
+
+  const genreCounts = countBy(records, 'genre')
+  const topGenres = Object.entries(genreCounts)
+    .toSorted((a, b) => b[1] - a[1])
+    .slice(0, 5)
+    .map(([name, count]) => ({ name, count }))
+
   return (
-    <h1>프로필</h1>
+    <div className='profile-page'>
+      <ProfileHead nickname={NICKNAME} email={EMAIL} since={since} />
+      <StatCards
+        total={records.length}
+        since={since}
+        streak={streaks.current}
+        best={streaks.best}
+        topMood={topMood}
+        topMoodCount={moodCounts[topMood.id] || 0}
+      />
+      <div className='profile-panels'>
+        <TopArtists artists={topArtists} />
+        <MoodSpread counts={moodCounts} />
+        <TopGenres genres={topGenres} />
+      </div>
+    </div>
   )
 }
 

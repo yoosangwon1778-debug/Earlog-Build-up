@@ -7,7 +7,7 @@ import CoverArt from './CoverArt'
 
 const Sidebar = () => {
   const recent = [...records].sort((a,b)=>b.date.localeCompare(a.date))[0]
-  const nickname = "리즈"
+  const nickname = "상원"
   return (
     <aside className='sidebar'>
       <Link to='/calendar' className='sidebar-logo'>

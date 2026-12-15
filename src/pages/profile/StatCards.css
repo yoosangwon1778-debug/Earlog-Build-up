@@ -1,0 +1,52 @@
+.stat-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.stat-card {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 22px 24px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background-color: var(--surface);
+}
+
+.stat-card-label {
+    font-size: 13px;
+    color: var(--text-sub);
+}
+
+.stat-card-num {
+    font-family: var(--font-num);
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.stat-card-unit {
+    font-size: 18px;
+    color: var(--text-sub);
+}
+
+.stat-card-mood {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 34px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.stat-card-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: var(--radius-pill);
+}
+
+.stat-card-sub {
+    font-size: 12px;
+    color: var(--text-muted);
+}

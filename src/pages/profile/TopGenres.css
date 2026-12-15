@@ -1,0 +1,27 @@
+.top-genres {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+}
+
+.top-genre {
+    padding: 8px 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-pill);
+    background-color: var(--surface);
+    color: var(--text-2);
+    font-size: 14px;
+}
+
+.top-genre.is-first {
+    border-color: var(--invert-bg);
+    background-color: var(--invert-bg);
+    color: var(--invert-text);
+    font-weight: 700;
+}
+
+.top-genre-count {
+    font-family: var(--font-num);
+    font-weight: 700;
+}

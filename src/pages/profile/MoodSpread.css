@@ -1,0 +1,39 @@
+.mood-spread {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    list-style: none;
+}
+
+.mood-spread-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+}
+
+.mood-spread-label {
+    flex: 0 0 44px;
+    color: var(--text-2);
+}
+
+.mood-spread-track {
+    flex: 1;
+    height: 10px;
+    border-radius: var(--radius-pill);
+    background-color: var(--border-subtle);
+    overflow: hidden;
+}
+
+.mood-spread-fill {
+    display: block;
+    height: 100%;
+    border-radius: var(--radius-pill);
+}
+
+.mood-spread-count {
+    width: 40px;
+    text-align: right;
+    font-family: var(--font-num);
+    color: var(--text-sub);
+}
