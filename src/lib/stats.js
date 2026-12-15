@@ -40,3 +40,28 @@ export const countBy = (records, key) => {
   })
   return counts
 }
+
+// { 잔잔: 3, 설렘: 1 } 처럼 센 것에서 가장 많은 이름 (같으면 먼저 나온 것)
+const topOf = (counts) =>
+  Object.entries(counts).reduce((top, cur) => (cur[1] > top[1] ? cur : top))[0]
+
+// 기록을 가수별로 묶기 → [{ name, records, count, mood, genre, latest }]
+export const groupByArtist = (records) => {
+  const groups = {}
+  records.forEach((r) => {
+    if (!groups[r.artist]) groups[r.artist] = []
+    groups[r.artist].push(r)
+  })
+
+  return Object.entries(groups).map(([name, list]) => {
+    const sorted = list.toSorted((a, b) => b.date.localeCompare(a.date))
+    return {
+      name,
+      records: sorted,
+      count: sorted.length,
+      mood: topOf(countBy(sorted, 'mood')),
+      genre: topOf(countBy(sorted, 'genre')),
+      latest: sorted[0].date,
+    }
+  })
+}

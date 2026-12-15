@@ -1,0 +1,55 @@
+.genre-song {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+    color: var(--text);
+}
+
+.genre-song-cover {
+    aspect-ratio: 1 / 1;
+    border-radius: 16px;
+    box-shadow: var(--shadow-cover);
+}
+
+.genre-song-mood {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    padding: 3px 10px;
+    border-radius: var(--radius-pill);
+    background-color: var(--on-cover);
+    color: var(--invert-text);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.genre-song-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.genre-song-title,
+.genre-song-artist {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.genre-song-title {
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.genre-song-artist {
+    font-size: 14px;
+    color: var(--text-sub);
+}
+
+.genre-song-date {
+    font-family: var(--font-num);
+    font-size: 12px;
+    color: var(--text-muted);
+}
