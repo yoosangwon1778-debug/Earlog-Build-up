@@ -56,3 +56,10 @@ export const formatWeekRange = (start) => {
   const md = (d) => `${d.getMonth() + 1}.${String(d.getDate()).padStart(2, '0')}`
   return `${md(start)} – ${md(end)}`
 }
+
+export const toStamp = (date) => {
+  const h = String(date.getHours()).padStart(2, '0')
+  const m = String(date.getMinutes()).padStart(2, '0')
+  const s = String(date.getSeconds()).padStart(2, '0')
+  return `${toDateKey(date)}T${h}:${m}:${s}`
+}

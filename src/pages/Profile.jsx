@@ -1,5 +1,5 @@
 import React from 'react'
-import { records } from '../data/records'
+import { useRecords } from '../contexts/RecordsContext'
 import ProfileHead from './profile/ProfileHead'
 import { MOODS } from '../constants/taxonomy'
 import { getStreaks, countBy } from '../lib/stats'
@@ -13,6 +13,7 @@ const NICKNAME = '상원'
 const EMAIL = 'sw@example.com'
 
 const Profile = () => {
+  const { records } = useRecords()
   const firstDate = records.map((r) => r.date).toSorted()[0]
   const since = firstDate
     ? `${firstDate.slice(0, 4)}년 ${Number(firstDate.slice(5, 7))}월부터`

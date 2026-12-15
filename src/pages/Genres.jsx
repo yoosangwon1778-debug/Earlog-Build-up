@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { records } from '../data/records'
+import { useRecords } from '../contexts/RecordsContext'
 import { REGIONS, GENRES } from '../constants/taxonomy'
 import { countBy } from '../lib/stats'
 import GenreTile from './archive/GenreTile'
@@ -11,6 +11,7 @@ import './Genres.css'
 const REGION_FILTERS = [{ id: 'ALL', label: '전체' }, ...REGIONS]
 
 const Genres = () => {
+  const { records } = useRecords()
   const [region, setRegion] = useState('ALL')
   const [genre, setGenre] = useState('발라드')
 

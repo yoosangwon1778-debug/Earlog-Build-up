@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { Search } from 'lucide-react'
-import { records } from '../data/records'
+import { useRecords } from '../contexts/RecordsContext'
 import { groupByArtist } from '../lib/stats'
 import ArtistRow from './archive/ArtistRow'
 import ArtistPanel from './archive/ArtistPanel'
@@ -14,6 +14,7 @@ const SORTS = [
 ]
 
 const Artists = () => {
+  const { records } = useRecords()
   const [query, setQuery] = useState('')
   const [sort, setSort] = useState('count')
   const location = useLocation()
@@ -85,7 +86,9 @@ const Artists = () => {
             />
           ))}
           {shownArtists.length === 0 && (
-            <p className='artists-empty'>"{query.trim()}"와 맞는 가수가 없어요</p>
+            <p className='artists-empty'>
+              {query.trim() ? `"${query.trim()}"와 맞는 가수가 없어요` : '아직 기록한 가수가 없어요'}
+            </p>
           )}
         </section>
         {selected && <ArtistPanel artist={selected} />}

@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import DeleteModal from './detail/DeleteModal'
 import { ArrowLeft, ChevronLeft, ChevronRight, Pencil, Trash2 } from 'lucide-react'
-import { records } from '../data/records'
+import { useRecords } from '../contexts/RecordsContext'
 import { fromDateKey, formatHeadDate } from '../lib/date'
 import { MOODS } from '../constants/taxonomy'
 import DetailPhoto from './detail/DetailPhoto'
@@ -16,6 +16,7 @@ const stamp = (iso) =>
     `${Number(iso.slice(5, 7))}월 ${Number(iso.slice(8, 10))}일 ${iso.slice(11, 16)}`
 
 const Detail = () => {
+    const { records, deleteRecord } = useRecords()
     const { date } = useParams()
     const [showDelete, setShowDelete] = useState(false)
     const navigate = useNavigate()
@@ -48,6 +49,7 @@ const Detail = () => {
     const handleDelete = () => {
         setShowDelete(false)
         navigate('/calendar', { state: { year: day.getFullYear(), month } })
+        deleteRecord(record.date)
     }
 
     return (
@@ -131,7 +133,7 @@ const Detail = () => {
                     </p>
 
                     <div className='detail-actions'>
-                        <Button variant='secondary' to='/write'>
+                        <Button variant='secondary' to={`/write?date=${record.date}`}>
                             <Pencil size={16} />
                             수정
                         </Button>

@@ -131,3 +131,12 @@
   gap: 10px;
   margin-top: 4px;
 }
+
+.write-exists {
+    padding: 12px 16px;
+    border-radius: var(--radius-sm);
+    background-color: var(--accent-soft);
+    color: var(--accent-text);
+    font-size: 13px;
+    font-weight: 500;
+}

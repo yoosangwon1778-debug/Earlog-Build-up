@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import { ImageIcon } from 'lucide-react'
 import Button from '../../components/Button'
+import { shrinkImage } from '../../lib/image'
 import './PhotoDrop.css'
 
 const MAX_SIZE = 10 * 1024 * 1024
@@ -21,9 +22,9 @@ const PhotoDrop = ({ value, onChange }) => {
       return
     }
     setError('')
-    const reader = new FileReader()
-    reader.onload = () => onChange(reader.result)
-    reader.readAsDataURL(file)
+    shrinkImage(file)
+      .then((url) => onChange(url))
+      .catch(() => setError('사진을 읽지 못했어요. 다른 사진으로 해 주세요'))
   }
 
   const onPick = (e) => {

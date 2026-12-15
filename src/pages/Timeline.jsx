@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import MonthNav from '../components/MonthNav'
 import Segmented from '../components/Segmented'
-import { records } from '../data/records'
+import { useRecords } from '../contexts/RecordsContext'
 import { toMonthKey, toDateKey, fromDateKey, getWeekStart, formatWeekRange } from '../lib/date'
 import MonthPlaylist from './timeline/MonthPlaylist'
 import { Search } from 'lucide-react'
@@ -19,6 +19,7 @@ const VIEWS = [
 const FILTERS = ['전체', ...GENRES]
 
 const Timeline = () => {
+  const { records } = useRecords()
   const today = new Date()
   const [year, setYear] = useState(today.getFullYear())
   const [month, setMonth] = useState(today.getMonth() + 1)

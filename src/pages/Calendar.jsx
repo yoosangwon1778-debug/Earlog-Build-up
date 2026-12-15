@@ -2,7 +2,7 @@ import { useState } from 'react'
 import MonthNav from '../components/MonthNav'
 import Segmented from '../components/Segmented'
 import YesterdayCard from './calendar/YesterdayCard'
-import { records } from '../data/records'
+import { useRecords } from '../contexts/RecordsContext'
 import MonthReport from './calendar/MonthReport'
 import { toDateKey, toMonthKey } from '../lib/date'
 import CalendarGrid from './calendar/CalendarGrid'
@@ -15,6 +15,7 @@ const VIEWS = [
 ]
 
 const Calendar = () => {
+  const { records } = useRecords()
   const today = new Date()
   const location = useLocation()
   const [year, setYear] = useState(location.state?.year || today.getFullYear())

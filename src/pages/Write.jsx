@@ -1,29 +1,40 @@
 import React, { useState } from 'react'
-import { toDateKey, fromDateKey, formatHeadDate } from '../lib/date'
+import { toDateKey, fromDateKey, formatHeadDate, toStamp } from '../lib/date'
+import { useRecords } from '../contexts/RecordsContext'
 import PhotoDrop from './write/PhotoDrop'
 import AuthField from './auth/AuthField'
 import Chip from '../components/Chip'
 import { REGIONS, GENRES, MAX_TAGS } from '../constants/taxonomy'
 import MoodPicker from './write/MoodPicker'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useSearchParams } from 'react-router-dom'
 import Button from '../components/Button'
 import './Write.css'
 
 const Write = () => {
-  const [form, setForm] = useState({
-    date: toDateKey(new Date()),
-    song: '',
-    artist: '',
-    region: 'K',
-    genre: '발라드',
-    mood: 'CALM',
-    story: '',
-    photoUrl: '',
-    tags: [],
+  const [searchParams] = useSearchParams()
+  const editDate = searchParams.get('date')
+  const { records, saveRecord } = useRecords()
+  const editing = records.find((r) => r.date === editDate)
+
+  const [form, setForm] = useState(() => {
+    const blank = {
+      date: toDateKey(new Date()),
+      song: '',
+      artist: '',
+      region: 'K',
+      genre: '발라드',
+      mood: 'CALM',
+      story: '',
+      photoUrl: '',
+      tags: [],
+    }
+    return editing ? { ...blank, ...editing } : blank
   })
   const [tagInput, setTagInput] = useState('')
   const [errors, setErrors] = useState({})
   const navigate = useNavigate()
+  const existing = records.find((r) => r.date === form.date)
+  const isEditing = editing && form.date === editing.date
 
   const update = (key, value) => {
     setForm({ ...form, [key]: value })
@@ -60,8 +71,17 @@ const Write = () => {
     setErrors(next)
     if (Object.keys(next).length > 0) return
 
-    console.log('저장할 기록', form)
-    navigate('/calendar')
+    const now = toStamp(new Date())
+    saveRecord({
+      ...form,
+      song: form.song.trim(),
+      artist: form.artist.trim(),
+      story: form.story.trim(),
+      id: existing?.id || `r-${form.date}`,
+      createdAt: existing?.createdAt || now,
+      updatedAt: now,
+    })
+    navigate(`/record/${form.date}`)
   }
 
   return (
@@ -69,13 +89,18 @@ const Write = () => {
       <div className='write-head'>
         <div>
           <p className='write-date'>{formatHeadDate(fromDateKey(form.date))}</p>
-          <h1 className='write-title'>오늘의 노래 기록하기</h1>
+          <h1 className='write-title'>{isEditing ? '기록 수정하기' : '오늘의 노래 기록하기'}</h1>
         </div>
         <p className='write-note'>하루에 한 곡만 남길 수 있어요 · 같은 날짜는 수정으로 바뀌어요</p>
       </div>
       <form className='write-body' onSubmit={handleSubmit}>
         <PhotoDrop value={form.photoUrl} onChange={(url) => update('photoUrl', url)} />
         <div className='write-card'>
+          {existing && !isEditing && (
+            <p className='write-exists'>
+              이 날짜에는 이미 「{existing.song}」 기록이 있어요. 저장하면 이 기록으로 바뀌어요.
+            </p>
+          )}
           <div className='write-row'>
             <AuthField
               id='date'
@@ -170,7 +195,7 @@ const Write = () => {
             )}
           </div>
           <div className='write-actions'>
-            <Button variant='secondary' to='/calendar'>취소</Button>
+            <Button variant='secondary' to={isEditing ? `/record/${editing.date}` : '/calendar'}>취소</Button>
             <Button type='submit'>저장하기</Button>
           </div>
         </div>
@@ -180,4 +205,9 @@ const Write = () => {
 }
 
 
-export default Write
+const WritePage = () => {
+  const [searchParams] = useSearchParams()
+  return <Write key={searchParams.get('date') || 'new'} />
+}
+
+export default WritePage
