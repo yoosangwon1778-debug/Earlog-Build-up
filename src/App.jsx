@@ -1,12 +1,5 @@
 import React from 'react'
-import { Routes, Route } from 'react-router-dom'
-import Calendar from './pages/Calendar'
-import Timeline from './pages/Timeline'
-import Write from './pages/Write'
-import Artists from './pages/Artists'
-import Genres from './pages/Genres'
-import Profile from './pages/Profile'
-import AppLayout from './layouts/AppLayout'
+import { Routes, Route, Navigate } from 'react-router-dom'
 import Landing from './pages/Landing'
 import Login from './pages/Login'
 import Signup from './pages/Signup'
@@ -17,14 +10,7 @@ const App = () => {
       <Route path='/' element={<Landing />} />
       <Route path='/login' element={<Login />} />
       <Route path='/signup' element={<Signup />} />
-      <Route element={<AppLayout />}>
-        <Route path='/calendar' element={<Calendar />} />
-        <Route path='/timeline' element={<Timeline />} />
-        <Route path='/write' element={<Write />} />
-        <Route path='/artists' element={<Artists />} />
-        <Route path='/genres' element={<Genres />} />
-        <Route path='/profile' element={<Profile />} />
-      </Route>
+      <Route path='*' element={<Navigate to='/' replace />} />
     </Routes>
   )
 }
