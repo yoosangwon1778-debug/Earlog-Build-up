@@ -7,7 +7,7 @@ import './MusicPlayer.css'
 
 // 위: 30초 미리듣기(있으면) / 아래: 유튜브 전곡
 // 링크 있음 → 전곡 듣기 → 그 자리에 플레이어 / 링크 없음 → 앱 안에서 영상 찾기 → 고르면 바로 재생 + 기록에 저장
-const MusicPlayer = ({ musicUrl, previewUrl, song, artist, onPickVideo }) => {
+const MusicPlayer = ({ musicUrl, previewUrl, deezerId, song, artist, onPickVideo }) => {
   const [isOpen, setIsOpen] = useState(false)
   const [autoplay, setAutoplay] = useState(false)
   const id = getYoutubeId(musicUrl)
@@ -21,7 +21,7 @@ const MusicPlayer = ({ musicUrl, previewUrl, song, artist, onPickVideo }) => {
 
   return (
     <div className='music-player'>
-      {previewUrl && <PreviewPlayer key={previewUrl} src={previewUrl} />}
+      {(previewUrl || deezerId) && <PreviewPlayer key={previewUrl || deezerId} src={previewUrl} deezerId={deezerId} />}
 
       {id && isOpen && (
         <iframe

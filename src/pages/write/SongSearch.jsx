@@ -5,7 +5,7 @@ import PreviewPlayer from '../../components/PreviewPlayer'
 import './SongSearch.css'
 
 // 곡 검색: 고르면 곡명 · 아티스트 · 앨범 커버를 채워요 (직접 입력도 그대로 가능)
-const SongSearch = ({ song, artist, coverUrl, previewUrl, onPick, onClearCover }) => {
+const SongSearch = ({ song, artist, coverUrl, previewUrl, deezerId, onPick, onClearCover }) => {
   const [term, setTerm] = useState('')
   const [results, setResults] = useState([])
   const [status, setStatus] = useState('idle') // idle · loading · done · error
@@ -68,7 +68,7 @@ const SongSearch = ({ song, artist, coverUrl, previewUrl, onPick, onClearCover }
             {status === 'done' && results.length > 0 && (
               <ul className='song-search-list'>
                 {results.map((t) => (
-                  <li key={t.externalId}>
+                  <li key={`${t.source}-${t.externalId}`}>
                     <button type='button' className='song-search-item' onClick={() => pick(t)}>
                       <img className='song-search-thumb' src={t.coverUrl} alt='' loading='lazy' />
                       <span className='song-search-text'>
@@ -95,7 +95,9 @@ const SongSearch = ({ song, artist, coverUrl, previewUrl, onPick, onClearCover }
           </button>
         </div>
       )}
-      {previewUrl && <PreviewPlayer key={previewUrl} src={previewUrl} label='고른 곡 미리듣기' />}
+      {(previewUrl || deezerId) && (
+        <PreviewPlayer key={previewUrl || deezerId} src={previewUrl} deezerId={deezerId} label='고른 곡 미리듣기' />
+      )}
     </div>
   )
 }

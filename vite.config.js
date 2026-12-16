@@ -12,6 +12,12 @@ export default defineConfig({
         changeOrigin: true,
         rewrite: (path) => path.replace(/^\/itunes/, ''),
       },
+      // /deezer/search?… → https://api.deezer.com/search?… (Deezer도 브라우저에서 바로 부르면 CORS로 막힘)
+      '/deezer': {
+        target: 'https://api.deezer.com',
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/deezer/, ''),
+      },
     },
   },
 })
