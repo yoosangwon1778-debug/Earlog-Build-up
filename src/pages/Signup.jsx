@@ -47,7 +47,7 @@ const Signup = () => {
         <AuthField id='nick' label='닉네임' placeholder='화면에 보일 이름' />
       </form>
       <div className='auth-actions'>
-        <Button to='/calendar' full>가입하기</Button>
+        <Button full>가입하기</Button>
       </div>
       <p className='auth-switch'>
         이미 계정이 있나요? <Link to='/login'>로그인</Link>

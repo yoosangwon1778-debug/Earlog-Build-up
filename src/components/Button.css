@@ -15,22 +15,6 @@
     background-color: var(--accent);
     color: var(--invert-text);
 }
-.btn-secondary {
-    background-color: var(--surface);
-    border-color: var(--border-strong);
-    color: var(--text);
-    font-weight: 500;
-}
-.btn-danger-outline {
-    background-color: var(--surface);
-    border-color: var(--danger-line);
-    color: var(--danger);
-    font-weight: 500;
-}
-.btn-danger {
-    background-color: var(--danger-bg);
-    color: var(--invert-text);
-}
 .btn-kakao {
     background-color: var(--kakao-bg);
     color: var(--kakao-text);

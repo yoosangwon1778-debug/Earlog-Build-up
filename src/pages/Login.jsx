@@ -25,11 +25,11 @@ const Login = () => {
           <AuthField id='pw' label='비밀번호' type='password' placeholder='비밀번호를 입력하세요' />
         </form>
         <div className='auth-actions'>
-          <Button to='/calendar' full>로그인</Button>
+          <Button full>로그인</Button>
           <div className='auth-divider' aria-hidden='true'>
             <span></span>또는<span></span>
           </div>
-          <Button variant='kakao' to='/calendar' full>
+          <Button variant='kakao' full>
             <svg width='20' height='20' viewBox='0 0 24 24' fill='#191919' aria-hidden='true'>
               <path d='M12 3C6.48 3 2 6.58 2 11c0 2.83 1.84 5.31 4.6 6.72l-.94 3.43c-.08.3.26.54.52.37l4.1-2.72c.57.07 1.14.1 1.72.1 5.52 0 10-3.58 10-8S17.52 3 12 3z' />
             </svg>
