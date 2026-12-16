@@ -1,4 +1,4 @@
-// 랜딩 2 · 6. NOW PLAYING 티켓 (히어로 밤편지 No.12 · 시작하기 ??? No.13)
+// 11
 import { MOODS } from '../../constants/moods'
 import './TicketCard.css'
 

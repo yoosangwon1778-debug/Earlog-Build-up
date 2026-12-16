@@ -1,8 +1,7 @@
+// 17
 import { MOODS } from '../constants/moods'
 import './MoodBar.css'
 
-// counts = { CALM: 5, FLUTTER: 2, ... } → 분위기 5줄 막대
-// 가장 많은 분위기가 막대 100%, 나머지는 그 비율
 const MoodBar = ({ counts }) => {
     const max = Math.max(...MOODS.map((m) => counts[m.id] || 0), 1)
     return (

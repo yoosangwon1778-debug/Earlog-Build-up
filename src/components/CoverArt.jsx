@@ -1,3 +1,4 @@
+// 5
 import React from 'react'
 import { MOODS } from '../constants/moods'
 import './CoverArt.css'

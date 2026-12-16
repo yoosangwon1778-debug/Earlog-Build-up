@@ -1,4 +1,3 @@
-/* 랜딩 7. 푸터: 로고 + 프로젝트 문구 (이것만 화면 양 끝 정렬) */
 .landing-footer {
     display: flex;
     justify-content: space-between;

@@ -1,7 +1,7 @@
+// 14
 import CoverArt from './CoverArt'
 import './CoverCard.css'
 
-// 커버 + 곡명 · 날짜 + 아랫줄(가수 · 분위기)
 const CoverCard = ({ mood, title, date, sub, size = 200, radius = 10 }) => {
     return (
         <div className='cover-card' style={{ width: size }}>

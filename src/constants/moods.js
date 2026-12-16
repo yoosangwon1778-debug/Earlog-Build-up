@@ -1,3 +1,4 @@
+// 3
 export const MOODS = [
   { id: 'CALM', label: '잔잔', a: 'var(--mood-calm-a)', b: 'var(--mood-calm-b)' },
   { id: 'FLUTTER', label: '설렘', a: 'var(--mood-flutter-a)', b: 'var(--mood-flutter-b)' },

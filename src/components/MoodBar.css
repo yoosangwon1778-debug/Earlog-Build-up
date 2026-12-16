@@ -4,7 +4,6 @@
     gap: 12px;
 }
 
-/* 이름 44px | 막대 남는 폭 | 숫자 24px */
 .mood-bar-row {
     display: grid;
     grid-template-columns: 44px 1fr 24px;

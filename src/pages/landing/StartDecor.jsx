@@ -1,4 +1,4 @@
-// 랜딩 6. 시작하기 카드 둘레 장식: 빈 폴라로이드 · ??? 티켓 · 스티커 · 해시태그
+// 20
 import TicketCard from './TicketCard'
 import './StartDecor.css'
 

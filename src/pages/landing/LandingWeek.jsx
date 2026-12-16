@@ -1,4 +1,4 @@
-// 랜딩 3. 이번 주, 이렇게 남았어요: 커버 4장 + 오늘은? 빈칸
+// 13
 import CoverCard from '../../components/CoverCard'
 import { MOODS } from '../../constants/moods'
 import './LandingWeek.css'

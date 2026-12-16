@@ -1,4 +1,4 @@
-// 랜딩 2. 히어로 오른쪽 콜라주: 폴라로이드 · 티켓 · 잔잔 스티커 · 해시태그 · 화살표
+// 12
 import TicketCard from './TicketCard'
 import './HeroDecor.css'
 

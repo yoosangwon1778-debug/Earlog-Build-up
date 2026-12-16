@@ -1,3 +1,4 @@
+// 25
 import React from 'react'
 import './AuthHead.css'
 

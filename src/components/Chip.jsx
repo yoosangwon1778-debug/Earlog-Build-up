@@ -1,3 +1,4 @@
+// 6
 import './Chip.css'
 
 const Chip = ({ selected = false, onClick, children }) => {

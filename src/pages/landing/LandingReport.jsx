@@ -1,4 +1,4 @@
-// 랜딩 5. 한 달이 지나면, 이런 게 남아요: 숫자 3개 · 분위기 막대 + 오른쪽 11월 달력
+// 16
 import MoodBar from '../../components/MoodBar'
 import ReportCalendar from './ReportCalendar'
 import './LandingReport.css'

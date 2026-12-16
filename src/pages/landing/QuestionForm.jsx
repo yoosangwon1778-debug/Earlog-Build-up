@@ -1,4 +1,4 @@
-// 랜딩 2 · 6. "오늘 뭐 들었어?" 입력창 + 분위기 칩 (히어로 · 시작하기에서 같이 씀)
+// 10
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import Button from '../../components/Button'

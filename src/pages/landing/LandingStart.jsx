@@ -1,4 +1,4 @@
-// 랜딩 6. 오늘 들은 노래, 남겨 볼까요?: 모눈종이 카드 + 입력창
+// 19
 import QuestionForm from './QuestionForm'
 import StartDecor from './StartDecor'
 import './LandingStart.css'
