@@ -19,10 +19,11 @@ const Write = () => {
   const editDate = searchParams.get('date')
   const { records, saveRecord } = useRecords()
   const editing = records.find((r) => r.date === editDate)
-
   const [form, setForm] = useState(() => {
+    // 달력에서 빈 날을 누르면 ?date=2026-12-20 으로 와서 그 날짜로 시작 (모양이 이상하면 오늘)
+    const startDate = /^\d{4}-\d{2}-\d{2}$/.test(editDate || '') ? editDate : toDateKey(new Date())
     const blank = {
-      date: toDateKey(new Date()),
+      date: startDate,
       song: '',
       artist: '',
       region: 'K',
@@ -116,7 +117,7 @@ const Write = () => {
       <div className='write-head'>
         <div>
           <p className='write-date'>{formatHeadDate(fromDateKey(form.date))}</p>
-          <h1 className='write-title'>{isEditing ? '기록 수정하기' : '오늘의 노래 기록하기'}</h1>
+          <h1 className='write-title'>{isEditing ? '기록 수정하기' : '노래 기록하기'}</h1>
         </div>
         <p className='write-note'>하루에 한 곡만 남길 수 있어요 · 같은 날짜는 수정으로 바뀌어요</p>
       </div>

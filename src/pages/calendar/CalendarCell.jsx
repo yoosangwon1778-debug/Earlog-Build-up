@@ -24,18 +24,20 @@ const CalendarCell = ({ cell, record, isToday }) => {
         )
     }
 
-    if (isToday) {
+    // 이번 달 빈 날: 평소엔 숫자(+ 오늘 배지)만, 마우스를 올리면 테두리 · 배경 + 기록하기 버튼 (CSS :hover)
+    if (cell.inMonth) {
         return (
-            <li className={`${className} is-today`}>
-                <div className='cell-today-head'>
+            <li className={`${className} is-empty`}>
+                <div className='cell-head'>
                     <span className='calendar-day'>{day}</span>
-                    <span className='cell-today-badge'>오늘</span>
+                    {isToday && <span className='cell-today-badge'>오늘</span>}
                 </div>
-                <Link to='/write' className='cell-today-add'>+ 기록하기</Link>
+                <Link to={`/write?date=${cell.key}`} className='cell-add'>+ 기록하기</Link>
             </li>
         )
     }
 
+    // 앞뒤 달의 흐린 날짜는 숫자만
     return (
         <li className={className}>
             <span className='calendar-day'>{day}</span>

@@ -57,15 +57,23 @@
   opacity: 0.8;
 }
 
-.calendar-cell.is-today {
+/* 이번 달 빈 날: 숫자 줄은 위, 기록하기 버튼은 아래 */
+.calendar-cell.is-empty {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  border: 2px solid var(--accent);
+}
+
+/* 마우스를 올리거나(:hover) Tab으로 버튼에 들어오면(:focus-within) 보라 테두리 · 배경
+   테두리를 2px로 바꾸면 안 글자가 1px 밀려서, 1px 테두리 + 안쪽 그림자 1px로 2px처럼 보이게 함 */
+.calendar-cell.is-empty:hover,
+.calendar-cell.is-empty:focus-within {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
   background: var(--accent-soft);
 }
 
-.cell-today-head {
+.cell-head {
   display: flex;
   align-items: center;
   gap: 6px;
@@ -80,7 +88,8 @@
   font-weight: 700;
 }
 
-.cell-today-add {
+/* 평소엔 투명(opacity 0). visibility · display로 숨기면 Tab으로 못 들어와서 opacity를 씀 */
+.cell-add {
   height: 36px;
   display: flex;
   align-items: center;
@@ -91,6 +100,17 @@
   color: var(--accent-text);
   font-size: 12px;
   font-weight: 700;
+  opacity: 0;
+}
+
+.calendar-cell.is-empty:hover .cell-add,
+.calendar-cell.is-empty:focus-within .cell-add {
+  opacity: 1;
+}
+
+.cell-add:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 .cell-link {
   display: block;
