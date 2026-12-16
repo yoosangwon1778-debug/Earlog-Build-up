@@ -84,7 +84,7 @@ const PhotoDrop = ({ value, onChange }) => {
       )}
 
       <p className='photo-drop-note'>
-        올린 사진은 달력과 타임라인에서 앨범 커버처럼 보여요. 사진이 없으면 분위기 색으로 채워져요.
+        달력 · 타임라인에는 앨범 커버가, 없으면 이 사진이 보여요. 둘 다 없으면 분위기 색으로 채워져요.
       </p>
     </div>
   )

@@ -35,7 +35,7 @@ const ArtistPanel = ({ artist }) => {
           const mood = MOODS.find((m) => m.id === r.mood)
           return (
             <Link key={r.id} to={`/record/${r.date}`} className='artist-panel-item'>
-              <CoverArt mood={r.mood} photoUrl={r.photoUrl} size={48} radius={10} lp={false} />
+              <CoverArt mood={r.mood} coverUrl={r.coverUrl} photoUrl={r.photoUrl} size={48} radius={10} lp={false} />
               <span className='artist-panel-text'>
                 <span className='artist-panel-song'>{r.song}</span>
                 <span className='artist-panel-sub'>

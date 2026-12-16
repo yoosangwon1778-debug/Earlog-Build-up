@@ -121,6 +121,62 @@
   box-sizing: border-box;
 }
 
+.write-input.is-error {
+  border: 1.5px solid var(--danger);
+}
+
+.write-error {
+  margin: 0;
+  font-size: 13px;
+  color: var(--danger);
+}
+
+/* 전곡 영상을 고른 뒤: 작은 그림 + 안내 + 빼기 (곡 검색의 고른 곡 카드와 같은 모양) */
+.write-video-picked {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+}
+
+.write-video-thumb {
+  width: 96px;
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.write-video-text {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-2);
+}
+
+.write-video-remove {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+  padding: 7px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--text-sub);
+  font-size: 13px;
+  font-family: inherit;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.write-video-remove:hover {
+  border-color: var(--danger-line);
+  color: var(--danger);
+}
+
 .write-input:disabled {
   background: var(--chip-bg);
   cursor: not-allowed;

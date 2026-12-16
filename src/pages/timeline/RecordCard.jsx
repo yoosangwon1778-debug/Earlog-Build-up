@@ -19,7 +19,7 @@ const RecordCard = ({ record }) => {
       </div>
 
       <div className='record-card-cover'>
-        <CoverArt mood={record.mood} photoUrl={record.photoUrl} size={150} radius={14} />
+        <CoverArt mood={record.mood} coverUrl={record.coverUrl} photoUrl={record.photoUrl} size={150} radius={14} />
       </div>
 
       <div className='record-card-body'>

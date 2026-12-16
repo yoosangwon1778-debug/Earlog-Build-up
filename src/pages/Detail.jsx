@@ -3,12 +3,14 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 import DeleteModal from './detail/DeleteModal'
 import { ArrowLeft, ChevronLeft, ChevronRight, Pencil, Trash2 } from 'lucide-react'
 import { useRecords } from '../contexts/RecordsContext'
-import { fromDateKey, formatHeadDate } from '../lib/date'
+import { fromDateKey, formatHeadDate, toStamp } from '../lib/date'
 import { MOODS } from '../constants/taxonomy'
 import DetailPhoto from './detail/DetailPhoto'
 import Chip from '../components/Chip'
 import Button from '../components/Button'
 import OtherRecords from './detail/OtherRecords'
+import MusicPlayer from './detail/MusicPlayer'
+import { toWatchUrl } from '../lib/youtube'
 import './Detail.css'
 
 const shortDate = (key) => key.slice(5).replace('-', '.')
@@ -16,7 +18,7 @@ const stamp = (iso) =>
     `${Number(iso.slice(5, 7))}월 ${Number(iso.slice(8, 10))}일 ${iso.slice(11, 16)}`
 
 const Detail = () => {
-    const { records, deleteRecord } = useRecords()
+    const { records, saveRecord, deleteRecord } = useRecords()
     const { date } = useParams()
     const [showDelete, setShowDelete] = useState(false)
     const navigate = useNavigate()
@@ -98,7 +100,7 @@ const Detail = () => {
                 ></span>
 
                 <div className='detail-left'>
-                    <DetailPhoto photoUrl={record.photoUrl} moodInfo={moodInfo} />
+                    <DetailPhoto photoUrl={record.photoUrl} coverUrl={record.coverUrl} moodInfo={moodInfo} />
                 </div>
 
                 <div className='detail-right'>
@@ -126,6 +128,15 @@ const Detail = () => {
                     <div className='detail-story'>
                         <p>{record.story}</p>
                     </div>
+
+                    <MusicPlayer
+                        key={record.date}
+                        musicUrl={record.musicUrl}
+                        previewUrl={record.previewUrl}
+                        song={record.song}
+                        artist={record.artist}
+                        onPickVideo={(video) => saveRecord({ ...record, musicUrl: toWatchUrl(video.id), updatedAt: toStamp(new Date()) })}
+                    />
 
                     <p className='detail-stamp'>
                         작성 {stamp(record.createdAt)}

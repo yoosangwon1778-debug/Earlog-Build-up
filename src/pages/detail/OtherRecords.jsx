@@ -13,7 +13,7 @@ const OtherRecords = ({ artist, records }) => {
           const moodLabel = (MOODS.find((m) => m.id === r.mood) || MOODS[0]).label
           return (
             <Link key={r.id} to={`/record/${r.date}`} className='other-record'>
-              <CoverArt mood={r.mood} photoUrl={r.photoUrl} size={56} radius={10} lp={false} />
+              <CoverArt mood={r.mood} coverUrl={r.coverUrl} photoUrl={r.photoUrl} size={56} radius={10} lp={false} />
               <span className='other-record-text'>
                 <span className='other-record-song'>{r.song}</span>
                 <span className='other-record-sub'>

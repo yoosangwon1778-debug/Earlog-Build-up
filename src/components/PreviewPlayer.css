@@ -1,0 +1,53 @@
+.preview-player {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 8px 16px 8px 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  box-sizing: border-box;
+}
+
+.preview-player-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--invert-text);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.preview-player-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-2);
+  white-space: nowrap;
+}
+
+/* 진행 막대: 남은 칸을 다 차지 */
+.preview-player-bar {
+  flex: 1;
+  min-width: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.preview-player-time {
+  font-family: var(--font-num);
+  font-size: 12px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.preview-player-fail {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-muted);
+}

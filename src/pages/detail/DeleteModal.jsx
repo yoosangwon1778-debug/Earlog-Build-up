@@ -25,7 +25,7 @@ const DeleteModal = ({ record, onCancel, onConfirm }) => {
         onClick={(e) => e.stopPropagation()}
       >
         <div className='delete-preview'>
-          <CoverArt mood={record.mood} photoUrl={record.photoUrl} size={52} radius={10} lp={false} />
+          <CoverArt mood={record.mood} coverUrl={record.coverUrl} photoUrl={record.photoUrl} size={52} radius={10} lp={false} />
           <span className='delete-preview-text'>
             <span className='delete-preview-song'>{record.song}</span>
             <span className='delete-preview-sub'>{record.artist} · {month}월 {date}일</span>

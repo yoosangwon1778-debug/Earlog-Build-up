@@ -31,7 +31,7 @@ const YesterdayCard = ({ record, date }) => {
 
   return (
     <section className='yesterday-card'>
-      <CoverArt mood={record.mood} photoUrl={record.photoUrl} size={200} radius={16} />
+      <CoverArt mood={record.mood} coverUrl={record.coverUrl} photoUrl={record.photoUrl} size={200} radius={16} />
       <div className='yesterday-info'>
         <p className='yesterday-label'>{label}</p>
         <h2 className='yesterday-song'>{record.song}</h2>

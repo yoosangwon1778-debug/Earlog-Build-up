@@ -35,7 +35,7 @@ const Sidebar = () => {
       <div className="sidebar-bottom">
         {recent ? (
           <Link to={`/record/${recent.date}`} className='recent-card'>
-            <CoverArt mood={recent.mood} photoUrl={recent.photoUrl} size={44} lp={false} />
+            <CoverArt mood={recent.mood} coverUrl={recent.coverUrl} photoUrl={recent.photoUrl} size={44} lp={false} />
             <div>
               <p className="recent-label">최근 기록 · {recent.date.slice(5).replace('-', '.')}</p>
               <p className="recent-song">{recent.song}</p>

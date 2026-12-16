@@ -12,7 +12,7 @@ const CalendarCell = ({ cell, record, isToday }) => {
         return (
             <li className={`${className} has-record`}>
                 <Link to={`/record/${record.date}`} className='cell-link'>
-                    <CoverArt mood={record.mood} photoUrl={record.photoUrl} size='100%' radius={14}>
+                    <CoverArt mood={record.mood} coverUrl={record.coverUrl} photoUrl={record.photoUrl} size='100%' radius={14}>
                         <span className='cell-badge'>{day}</span>
                         <div className='cell-caption'>
                             <strong className='cell-song'>{record.song}</strong>

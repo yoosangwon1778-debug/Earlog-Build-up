@@ -19,7 +19,7 @@ const ArtistRow = ({ rank, artist, active = false, onSelect }) => {
       <span className='artist-row-covers'>
         {covers.map((r, i) => (
           <span key={r.id} className='artist-row-cover' style={{ left: i * 22, zIndex: 3 - i }}>
-            <CoverArt mood={r.mood} photoUrl={r.photoUrl} size={50} radius={8} lp={false} />
+            <CoverArt mood={r.mood} coverUrl={r.coverUrl} photoUrl={r.photoUrl} size={50} radius={8} lp={false} />
           </span>
         ))}
       </span>

@@ -6,6 +6,10 @@ import AuthField from './auth/AuthField'
 import Chip from '../components/Chip'
 import { REGIONS, GENRES, MAX_TAGS } from '../constants/taxonomy'
 import MoodPicker from './write/MoodPicker'
+import SongSearch from './write/SongSearch'
+import { getYoutubeId, toWatchUrl, youtubeThumb } from '../lib/youtube'
+import VideoSearch from '../components/VideoSearch'
+import { X } from 'lucide-react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import Button from '../components/Button'
 import './Write.css'
@@ -27,6 +31,9 @@ const Write = () => {
       story: '',
       photoUrl: '',
       tags: [],
+      coverUrl: '',
+      musicUrl: '',
+      previewUrl: '',
     }
     return editing ? { ...blank, ...editing } : blank
   })
@@ -38,6 +45,24 @@ const Write = () => {
 
   const update = (key, value) => {
     setForm({ ...form, [key]: value })
+  }
+
+  // 영상 찾기에서 고르면 주소를 채우고, 남아 있던 링크 오류 문구는 지움
+  const pickVideo = (video) => {
+    update('musicUrl', toWatchUrl(video.id))
+    setErrors({ ...errors, musicUrl: undefined })
+  }
+  const videoId = getYoutubeId(form.musicUrl)
+
+  // 검색에서 곡을 고르면 곡명 · 아티스트 · 커버 · 미리듣기를 한 번에 채움
+  const pickTrack = (track) => {
+    setForm({
+      ...form,
+      song: track.title,
+      artist: track.artist,
+      coverUrl: track.coverUrl,
+      previewUrl: track.previewUrl,
+    })
   }
 
   const isTagFull = form.tags.length >= MAX_TAGS
@@ -68,6 +93,7 @@ const Write = () => {
     const next = {}
     if (!form.song.trim()) next.song = '곡명을 적어 주세요'
     if (!form.artist.trim()) next.artist = '아티스트를 적어 주세요'
+    if (form.musicUrl.trim() && !getYoutubeId(form.musicUrl)) next.musicUrl = '유튜브 링크를 확인해 주세요'
     setErrors(next)
     if (Object.keys(next).length > 0) return
 
@@ -77,6 +103,7 @@ const Write = () => {
       song: form.song.trim(),
       artist: form.artist.trim(),
       story: form.story.trim(),
+      musicUrl: form.musicUrl.trim(),
       id: existing?.id || `r-${form.date}`,
       createdAt: existing?.createdAt || now,
       updatedAt: now,
@@ -101,6 +128,14 @@ const Write = () => {
               이 날짜에는 이미 「{existing.song}」 기록이 있어요. 저장하면 이 기록으로 바뀌어요.
             </p>
           )}
+          <SongSearch
+            song={form.song}
+            artist={form.artist}
+            coverUrl={form.coverUrl}
+            previewUrl={form.previewUrl}
+            onPick={pickTrack}
+            onClearCover={() => update('coverUrl', '')}
+          />
           <div className='write-row'>
             <AuthField
               id='date'
@@ -159,6 +194,39 @@ const Write = () => {
             <legend className='write-legend'>노래 분위기</legend>
             <MoodPicker value={form.mood} onChange={(id) => update('mood', id)} />
           </fieldset>
+          <div className='write-field'>
+            <label htmlFor='musicUrl' className='write-label'>
+              전곡 영상 <span className='write-legend-sub'>· YouTube, 선택 · 찾아서 고르거나 주소를 붙여 넣어요</span>
+            </label>
+            <input
+              id='musicUrl'
+              type='text'
+              inputMode='url'
+              className={errors.musicUrl ? 'write-input is-error' : 'write-input'}
+              placeholder='https://youtu.be/… 영상 주소를 붙여 넣어요'
+              value={form.musicUrl}
+              onChange={(e) => update('musicUrl', e.target.value)}
+              aria-invalid={errors.musicUrl ? 'true' : undefined}
+              aria-describedby={errors.musicUrl ? 'musicUrl-err' : undefined}
+            />
+            {errors.musicUrl && <p className='write-error' id='musicUrl-err'>{errors.musicUrl}</p>}
+            {videoId ? (
+              <div className='write-video-picked'>
+                <img className='write-video-thumb' src={youtubeThumb(videoId)} alt='' />
+                <p className='write-video-text'>전곡 영상이 연결됐어요 · 상세 화면에서 재생돼요</p>
+                <button type='button' className='write-video-remove' onClick={() => update('musicUrl', '')}>
+                  <X size={14} aria-hidden='true' />
+                  빼기
+                </button>
+              </div>
+            ) : (
+              <VideoSearch
+                song={form.song}
+                artist={form.artist}
+                onPick={pickVideo}
+              />
+            )}
+          </div>
           <div className='write-field'>
             <label htmlFor='story' className='write-label'>이야기</label>
             <textarea

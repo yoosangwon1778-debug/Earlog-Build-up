@@ -22,7 +22,7 @@ const MonthPlaylist = ({ month, monthRecords }) => {
               className='playlist-item'
               aria-label={`${Number(r.date.slice(8))}일, ${r.song} - ${r.artist}`}
             >
-              <CoverArt mood={r.mood} photoUrl={r.photoUrl} size={76} radius={12} lp={false}>
+              <CoverArt mood={r.mood} coverUrl={r.coverUrl} photoUrl={r.photoUrl} size={76} radius={12} lp={false}>
                 <span className='playlist-day'>{Number(r.date.slice(8))}</span>
               </CoverArt>
             </Link>
