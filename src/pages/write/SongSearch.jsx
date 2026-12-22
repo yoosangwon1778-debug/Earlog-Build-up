@@ -98,6 +98,10 @@ const SongSearch = ({ song, artist, coverUrl, previewUrl, onPick, onClearCover }
           </button>
         </div>
       )}
+      {coverUrl && /^[\x20-\x7E]+$/.test(song) && (
+        // 검색은 미국 스토어라 한국 곡도 영어 제목으로 올 때가 있어요 (예: 밤편지 → Through the Night)
+        <p className='song-search-hint is-sub'>곡명이 영어로 들어왔다면 아래 곡명 칸에서 한국어로 고쳐도 돼요.</p>
+      )}
       {previewUrl && <PreviewPlayer key={previewUrl} src={previewUrl} label='고른 곡 미리듣기' />}
     </div>
   )

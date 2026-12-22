@@ -8,6 +8,7 @@ import { REGIONS, GENRES, MAX_TAGS } from '../constants/taxonomy'
 import MoodPicker from './write/MoodPicker'
 import SongSearch from './write/SongSearch'
 import { getYoutubeId, toWatchUrl, youtubeThumb } from '../lib/youtube'
+import { toArtistName } from '../lib/artist'
 import VideoSearch from '../components/VideoSearch'
 import { X } from 'lucide-react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
@@ -60,7 +61,7 @@ const Write = () => {
     setForm({
       ...form,
       song: track.title,
-      artist: track.artist,
+      artist: toArtistName(track.artist), // 'IU' → '아이유'처럼 Earlog에서 쓰는 이름으로
       coverUrl: track.coverUrl,
       previewUrl: track.previewUrl,
     })

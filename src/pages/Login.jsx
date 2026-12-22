@@ -1,12 +1,31 @@
-import React from 'react'
+import React, { useState } from 'react'
 import AuthLayout from './auth/AuthLayout'
 import AuthIntro from './auth/AuthIntro'
 import LoginCovers from './auth/LoginCovers'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import Button from '../components/Button'
 import AuthField from './auth/AuthField'
 import AuthHead from './auth/AuthHead'
+import { checkEmail } from './auth/authCheck'
+
+// 실제 로그인 연결은 나중에: 지금은 칸만 확인하고 달력으로 보내요
 const Login = () => {
+  const navigate = useNavigate()
+  const [email, setEmail] = useState('')
+  const [pw, setPw] = useState('')
+  const [errors, setErrors] = useState({})
+
+  const handleSubmit = (e) => {
+    e?.preventDefault()
+    const next = {}
+    const emailError = checkEmail(email)
+    if (emailError) next.email = emailError
+    if (!pw) next.pw = '비밀번호를 적어 주세요'
+    setErrors(next)
+    if (Object.keys(next).length > 0) return
+    navigate('/calendar')
+  }
+
   return (
     <AuthLayout
       intro={
@@ -20,12 +39,30 @@ const Login = () => {
       }
     >
       <AuthHead title='로그인' sub='다시 오셨네요. 오늘의 한 곡은 뭐였나요?' />
-        <form className='auth-form'>
-          <AuthField id='email' label='이메일' type='email' placeholder='you@example.com' />
-          <AuthField id='pw' label='비밀번호' type='password' placeholder='비밀번호를 입력하세요' />
+        <form className='auth-form' onSubmit={handleSubmit} noValidate>
+          <AuthField
+            id='email'
+            label='이메일'
+            type='email'
+            placeholder='you@example.com'
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            error={errors.email}
+          />
+          <AuthField
+            id='pw'
+            label='비밀번호'
+            type='password'
+            placeholder='비밀번호를 입력하세요'
+            value={pw}
+            onChange={(e) => setPw(e.target.value)}
+            error={errors.pw}
+          />
+          {/* 칸에서 Enter를 눌러도 로그인되게 (보이지 않는 제출 버튼) */}
+          <button type='submit' hidden />
         </form>
         <div className='auth-actions'>
-          <Button to='/calendar' full>로그인</Button>
+          <Button full onClick={handleSubmit}>로그인</Button>
           <div className='auth-divider' aria-hidden='true'>
             <span></span>또는<span></span>
           </div>

@@ -50,7 +50,7 @@ const MonthReport = ({ month, monthRecords }) => {
           <dd className='stat-value'>
             {streak}<span className='stat-unit'>일</span>
           </dd>
-          <dt className='stat-label'>연속 기록</dt>
+          <dt className='stat-label'>최장 연속</dt>
         </div>
         <div className='month-report-stat'>
           <dd className='stat-value stat-text'>{topGenre}</dd>

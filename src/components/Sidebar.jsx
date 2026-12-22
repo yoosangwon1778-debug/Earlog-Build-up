@@ -1,4 +1,4 @@
-import { Link, NavLink } from 'react-router-dom'
+import { Link, NavLink, useNavigate } from 'react-router-dom'
 import { Plus, Calendar, List, User, CircleDot } from 'lucide-react'
 import logo from '../assets/logo.svg'
 import './Sidebar.css'
@@ -9,6 +9,7 @@ const Sidebar = () => {
   const { records } = useRecords()
   const recent = [...records].sort((a, b) => b.date.localeCompare(a.date))[0]
   const nickname = "상원"
+  const navigate = useNavigate()
   return (
     <aside className='sidebar'>
       <Link to='/calendar' className='sidebar-logo'>
@@ -56,7 +57,8 @@ const Sidebar = () => {
             <span className="profile-avatar">{nickname[0]}</span>
             <span className="profile-name">{nickname}님</span>
           </Link>
-          <button type='button' className='logout-btn'>로그아웃</button>
+          {/* 실제 로그아웃 연결은 나중에: 지금은 첫 화면(랜딩)으로 */}
+          <button type='button' className='logout-btn' onClick={() => navigate('/')}>로그아웃</button>
         </div>
       </div>
     </aside>

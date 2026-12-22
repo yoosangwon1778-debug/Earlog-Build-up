@@ -1,4 +1,5 @@
 import { toDateKey, fromDateKey } from './date'
+import { toArtistName } from './artist'
 
 // 'YYYY-MM-DD' 글자를 amount일만큼 옮긴 글자 (1 = 다음 날, -1 = 전날)
 const shiftDay = (key, amount) => {
@@ -49,8 +50,9 @@ const topOf = (counts) =>
 export const groupByArtist = (records) => {
   const groups = {}
   records.forEach((r) => {
-    if (!groups[r.artist]) groups[r.artist] = []
-    groups[r.artist].push(r)
+    const name = toArtistName(r.artist)
+    if (!groups[name]) groups[name] = []
+    groups[name].push(r)
   })
 
   return Object.entries(groups).map(([name, list]) => {

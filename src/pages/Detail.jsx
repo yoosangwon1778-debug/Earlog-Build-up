@@ -11,6 +11,7 @@ import Button from '../components/Button'
 import OtherRecords from './detail/OtherRecords'
 import MusicPlayer from './detail/MusicPlayer'
 import { toWatchUrl } from '../lib/youtube'
+import { isSameArtist, toArtistName } from '../lib/artist'
 import './Detail.css'
 
 const shortDate = (key) => key.slice(5).replace('-', '.')
@@ -48,7 +49,7 @@ const Detail = () => {
     const month = day.getMonth() + 1
     const moodInfo = MOODS.find((m) => m.id === record.mood) || MOODS[0]
     const others = records
-        .filter((r) => r.artist === record.artist && r.date !== record.date)
+        .filter((r) => isSameArtist(r.artist, record.artist) && r.date !== record.date)
         .toSorted((a, b) => a.date.localeCompare(b.date))
     const handleDelete = () => {
         setShowDelete(false)
@@ -165,7 +166,7 @@ const Detail = () => {
                     </div>
                 </div>
             </article>
-            {others.length > 0 && <OtherRecords artist={record.artist} records={others} />}
+            {others.length > 0 && <OtherRecords artist={toArtistName(record.artist)} records={others} />}
             {showDelete && (
                 <DeleteModal
                     record={record}
