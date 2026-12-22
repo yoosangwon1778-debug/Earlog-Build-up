@@ -62,3 +62,28 @@ export const searchVideos = async (term) => {
     thumbUrl: youtubeThumb(item.id.videoId),
   }))
 }
+
+// ---- 플레이어 블록: 유튜브 IFrame Player API 불러오기 ----
+
+// 우리 버튼(재생 · 멈춤 · 막대)이 유튜브 플레이어에게 명령을 보내려면 이 스크립트가 필요해요
+// 여러 번 불러도 스크립트는 한 번만 붙도록 Promise를 밖에 기억해 둠 (useKakaoLoader와 같은 방법)
+let apiPromise = null
+
+export const loadYoutubeApi = () => {
+  if (window.YT?.Player) return Promise.resolve(window.YT)
+  if (!apiPromise) {
+    apiPromise = new Promise((resolve, reject) => {
+      // 스크립트가 다 받아지면 유튜브가 이 이름의 함수를 불러 줌
+      window.onYouTubeIframeAPIReady = () => resolve(window.YT)
+      const script = document.createElement('script')
+      script.src = 'https://www.youtube.com/iframe_api'
+      script.async = true
+      script.onerror = () => {
+        apiPromise = null // 실패하면 다음에 다시 시도할 수 있게
+        reject(new Error('유튜브 플레이어를 불러오지 못했어요'))
+      }
+      document.head.appendChild(script)
+    })
+  }
+  return apiPromise
+}

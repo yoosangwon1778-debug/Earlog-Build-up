@@ -21,6 +21,8 @@ const Detail = () => {
     const { records, saveRecord, deleteRecord } = useRecords()
     const { date } = useParams()
     const [showDelete, setShowDelete] = useState(false)
+    const [videoBox, setVideoBox] = useState(null) // 전곡 영상이 들어갈 왼쪽 빈 상자
+    const [videoOn, setVideoOn] = useState(false) // true면 커버 대신 영상
     const navigate = useNavigate()
     const sorted = records.toSorted((a, b) => a.date.localeCompare(b.date))
     const index = sorted.findIndex((r) => r.date === date)
@@ -100,7 +102,11 @@ const Detail = () => {
                 ></span>
 
                 <div className='detail-left'>
-                    <DetailPhoto photoUrl={record.photoUrl} coverUrl={record.coverUrl} moodInfo={moodInfo} />
+                    {!videoOn && (
+                        <DetailPhoto photoUrl={record.photoUrl} coverUrl={record.coverUrl} moodInfo={moodInfo} />
+                    )}
+                    {/* 유튜브 영상은 숨기면 안 돼서 커버 자리에 보여 줌. 안은 MusicPlayer가 채움 */}
+                    <div ref={setVideoBox} className={`detail-video${videoOn ? ' is-on' : ''}`}></div>
                 </div>
 
                 <div className='detail-right'>
@@ -125,9 +131,11 @@ const Detail = () => {
                         ))}
                     </div>
 
-                    <div className='detail-story'>
-                        <p>{record.story}</p>
-                    </div>
+                    {record.story?.trim() && (
+                        <div className='detail-story'>
+                            <p>{record.story}</p>
+                        </div>
+                    )}
 
                     <MusicPlayer
                         key={record.date}
@@ -136,6 +144,8 @@ const Detail = () => {
                         song={record.song}
                         artist={record.artist}
                         onPickVideo={(video) => saveRecord({ ...record, musicUrl: toWatchUrl(video.id), updatedAt: toStamp(new Date()) })}
+                        videoBox={videoBox}
+                        onVideoShow={setVideoOn}
                     />
 
                     <p className='detail-stamp'>

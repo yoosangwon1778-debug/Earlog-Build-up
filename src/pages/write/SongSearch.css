@@ -143,3 +143,10 @@
   border-color: var(--danger-line);
   color: var(--danger);
 }
+
+/* 아직 곡을 안 골랐을 때 검색칸 아래 안내 */
+.song-search-hint {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: var(--accent);
+}

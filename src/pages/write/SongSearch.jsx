@@ -83,6 +83,9 @@ const SongSearch = ({ song, artist, coverUrl, previewUrl, onPick, onClearCover }
           </div>
         )}
       </div>
+      {!coverUrl && !song && (
+        <p className='song-search-hint'>먼저 곡을 검색해서 골라 주세요. 찾는 곡이 없으면 아래에 곡명과 아티스트를 직접 적어도 돼요.</p>
+      )}
       {coverUrl && (
         <div className='song-search-picked'>
           <img className='song-search-picked-cover' src={coverUrl} alt={`${song} 앨범 커버`} />
