@@ -1,0 +1,108 @@
+# Earlog 백엔드 — 작업 규칙
+
+노래를 장면 사진·분위기·이야기와 함께 기록하는 음악 다이어리 Earlog의 스프링부트 서버.
+프론트(React)는 같은 레포의 상위 폴더에 있고 VS Code에서 작업해요. 이 폴더(`earlog-backend/`)는 인텔리제이에서 작업해요.
+
+상위 폴더의 `CLAUDE.md`는 프론트용이에요. 둘이 다르면 **백엔드 작업에서는 이 파일을 따라요.**
+
+## 작업 방식
+
+- 나는 백엔드를 배우는 중이에요. **코드는 내가 직접 쳐요.** 파일을 바로 만들거나 고치지 말고, 내가 "작성해 줘"라고 할 때만 직접 수정해요.
+- 한 번에 한 단계만 알려 줘요. 단계마다 ① 어느 파일에 ② 무엇을 ③ 왜 쓰는지 ④ 어떻게 확인하는지 알려 줘요.
+- 처음 나오는 어노테이션이나 개념은 한두 문장으로 설명해요.
+- 단계가 끝나면 실행해서 확인한 뒤, 내 확인을 받고 다음으로 넘어가요.
+- 오류가 나면 원인을 먼저 설명하고 고칠 곳을 알려 줘요.
+- 문서와 코드가 다르거나 정해지지 않은 것은 임의로 정하지 말고 물어봐요.
+- 설명은 한국어로 해요.
+
+## 기술
+
+- Java 21, Spring Boot 4.2.1, Gradle, 패키지 `com.earlog`
+- PostgreSQL, Spring Data JPA, Flyway
+- 로그인: Spring Security **세션 쿠키** (JWT 쓰지 않음)
+- 인터넷 예제는 Spring Boot 3 기준이 많아요. 의존성 이름과 설정은 Boot 4.2 공식 문서로 확인해요.
+- 의존성은 그 단계에 필요할 때만 추가해요.
+
+## 지켜야 할 결정
+
+- **기록은 하루에 몇 개든 등록할 수 있어요.** 기획서에 남은 "하루 한 곡·하루 1개"보다 이 결정이 우선이에요. 프론트에는 이미 반영됐어요.
+- 기록은 날짜가 아니라 **ID**로 조회·수정·삭제해요. `(user_id, record_date)`에 중복 금지를 걸지 않고 조회용 인덱스만 둬요. 같은 날짜 안에서는 `createdAt`이 빠른 기록이 먼저예요.
+- 기록과 사진은 **본인 것만** 볼 수 있어요. 회원 ID는 요청에서 받지 않고 로그인 정보에서 꺼내요. 다른 사람 것은 404로 답해요.
+- 통계·보관함은 프론트가 기록 목록에서 계산해요. API를 따로 만들지 않아요.
+- 분류값은 상위 폴더의 `src/constants/taxonomy.js`와 똑같이 맞추고 서버에서도 검사해요.
+  - 지역: `K` `J` `GLOBAL`
+  - 장르: `발라드` `댄스` `힙합` `R&B` `인디` `록` `OST` `기타` (JSON에서 한글 그대로)
+  - 분위기: `CALM` `FLUTTER` `EXCITED` `FOCUS` `GLOOMY`
+- 상황 태그는 최대 3개, 같은 기록 안에서 중복 금지
+- 기록 JSON의 이름은 프론트와 맞춰요: `id` `date` `song` `artist` `region` `genre` `mood` `story` `tags` `photoUrl` `coverUrl` `musicUrl` `previewUrl` `deezerId` `coverChecked` `createdAt` `updatedAt`
+- `deezerId`는 Deezer 곡 번호예요. Deezer 미리듣기 주소는 15분 뒤 막혀서 저장하지 않고, `previewUrl`은 iTunes 곡에만 있어요.
+- `coverChecked`는 프론트가 옛 기록의 앨범 커버를 자동으로 찾을지 정하는 값(true/false)이에요. 빠지면 사용자가 뺀 커버가 다시 생겨요.
+- 시각은 한국 시간 `2026-12-23T11:08:00` 형식으로 응답해요. 프론트가 글자를 잘라 쓰기 때문에 UTC(`Z`)로 주면 9시간 어긋나 보여요.
+
+## 테이블
+
+| 테이블 | 내용 | 시점 |
+|---|---|---|
+| `users` | 이메일(중복 금지), 비밀번호 해시, 닉네임 | 1차 |
+| `records` | 노래 기록 | 1차 |
+| `record_tags` | 기록의 상황 태그 | 1차 |
+| `social_accounts` | 카카오 회원번호 | 카카오 로그인 때 |
+| `play_events` | 앱 안에서 재생한 기록 | 나중에 |
+
+테이블은 Flyway 파일(`src/main/resources/db/migration/`)로만 바꿔요. 이미 실행된 파일은 고치지 않고 새 파일을 추가해요.
+
+## API
+
+| 요청 | 하는 일 |
+|---|---|
+| `POST /api/auth/signup` · `login` · `logout` | 회원가입 · 로그인 · 로그아웃 |
+| `GET /api/me` · `PATCH /api/me` | 내 정보 · 닉네임 변경 |
+| `GET /api/records` · `POST /api/records` | 내 기록 전체 · 새 기록 |
+| `PUT /api/records/{id}` · `DELETE /api/records/{id}` | 수정 · 삭제 |
+| `POST /api/photos` · `GET /api/photos/{key}` | 사진 올리기 · 내 사진 보기 |
+| `GET /api/music/search?q=` | iTunes + Deezer 곡 검색 |
+| `GET /api/music/deezer/{id}/preview` | 새 미리듣기 주소 |
+| `GET /api/videos/search?q=` | 유튜브 영상 검색 |
+
+- 입력값 오류는 400과 칸별 오류 문구, 로그인하지 않았으면 401
+- 엔티티를 그대로 응답하지 않고 요청·응답용 DTO(`record`)를 따로 만들어요. 비밀번호 해시는 절대 응답에 넣지 않아요.
+
+## 폴더 구조
+
+기능별로 나눠요: `com.earlog.user`, `auth`, `record`, `photo`, `music`, 공통은 `common`.
+각 기능 안에서 Controller(요청·응답) → Service(규칙) → Repository(DB) 순서로 불러요.
+노래 기록 엔티티는 자바의 `record`와 헷갈리지 않게 `SongRecord`로 이름 지어요.
+
+## 작업 순서
+
+한 단계가 끝나면 이 목록에 체크해요.
+
+- [ ] 1. 프로젝트 만들기: `localhost:8080/api/health`가 응답
+- [ ] 2. PostgreSQL 연결, `users` 테이블
+- [ ] 3. 회원가입·로그인·로그아웃·내 정보 API
+- [ ] 4. 프론트와 첫 연결: `vite.config.js`에서 `/api`를 `localhost:8080`으로 넘기고 로그인 화면 연결
+- [ ] 5. 기록 API와 화면 연결 (하루 여러 곡 화면은 이미 완성됨)
+- [ ] 6. 사진 저장
+- [ ] 7. 음악·유튜브 검색을 서버로 옮기기
+- [ ] 8. 카카오 로그인
+- [ ] 9. 재생 기록
+- [ ] 10. 배포
+
+지금 단계에 필요 없는 기능은 미리 만들지 않아요.
+
+## 보안
+
+- DB 비밀번호와 API 키는 코드나 Git에 넣지 않고 환경 변수로 읽어요.
+- 비밀번호는 BCrypt로 저장하고 로그에 남기지 않아요.
+- 쿠키 로그인이라 CSRF 방어를 끄지 않아요. Spring Security의 SPA용 설정 `csrf.spa()`를 써요.
+
+## 테스트
+
+- 기능마다 최소한 정상 동작, 잘못된 입력, **다른 사람의 기록에 접근하는 경우**를 확인해요.
+- 실행: `./gradlew test` (Windows는 `gradlew.bat test`)
+
+## Git
+
+- 기능마다 브랜치를 만들어요 (예: `feat/backend-auth`).
+- 커밋과 푸시는 내가 하라고 할 때만 해요.
+- 커밋 메시지에 `Co-Authored-By: Claude …` 줄을 넣지 않아요.
