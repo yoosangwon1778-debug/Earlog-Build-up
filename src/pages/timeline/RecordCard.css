@@ -91,3 +91,16 @@
 .record-card-tags .chip {
   height: auto;
 }
+/* 그날 곡이 여러 개면 칩 줄 끝에 "+2곡" (달력 칸의 +2와 같은 보라) */
+.record-card-more {
+  height: 26px;
+  padding: 0 11px;
+  display: flex;
+  align-items: center;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: var(--invert-text);
+  font-family: var(--font-num);
+  font-size: 12px;
+  font-weight: 700;
+}

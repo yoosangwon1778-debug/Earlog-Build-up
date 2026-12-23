@@ -8,6 +8,7 @@ import { Search } from 'lucide-react'
 import Chip from '../components/Chip'
 import { GENRES } from '../constants/taxonomy'
 import WeekGroup from './timeline/WeekGroup'
+import { byDateThenCreated, firstPerDay } from '../lib/records'
 import Button from '../components/Button'
 import './Timeline.css'
 
@@ -29,7 +30,7 @@ const Timeline = () => {
 
   const monthRecords = records
     .filter((r) => r.date.startsWith(toMonthKey(year, month)))
-    .toSorted((a, b) => b.date.localeCompare(a.date))
+    .toSorted((a, b) => b.date.localeCompare(a.date) || byDateThenCreated(a, b)) // 최근 날짜부터, 같은 날은 먼저 등록한 곡부터
 
   const keyword = query.trim().toLowerCase()
   const shownRecords = monthRecords.filter((r) => {
@@ -38,6 +39,11 @@ const Timeline = () => {
     const queryOk = keyword === '' || text.includes(keyword)
     return genreOk && queryOk
   })
+
+  // 카드는 날짜마다 하나: 검색 · 장르에 맞는 그날 첫 곡 + 그날 전체 곡 수(+N곡 배지)
+  const dayCards = firstPerDay(shownRecords)
+    .map((r) => ({ ...r, dayCount: monthRecords.filter((m) => m.date === r.date).length }))
+    .toSorted((a, b) => b.date.localeCompare(a.date))
 
   const resetFilter = () => {
     setQuery('')
@@ -50,7 +56,7 @@ const Timeline = () => {
   const lastWeekKey = toDateKey(lastWeekStart)
 
   const weeks = []
-  shownRecords.forEach((r) => {
+  dayCards.forEach((r) => {
     const start = getWeekStart(fromDateKey(r.date))
     const key = toDateKey(start)
     const last = weeks[weeks.length - 1]

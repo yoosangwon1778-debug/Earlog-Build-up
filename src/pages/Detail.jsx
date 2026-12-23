@@ -1,35 +1,33 @@
-import React, { useState } from 'react'
-import { Link, useNavigate, useParams } from 'react-router-dom'
-import DeleteModal from './detail/DeleteModal'
-import { ArrowLeft, ChevronLeft, ChevronRight, Pencil, Trash2 } from 'lucide-react'
+import React, { useEffect } from 'react'
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
+import { ArrowLeft, ChevronLeft, ChevronRight, Plus } from 'lucide-react'
 import { useRecords } from '../contexts/RecordsContext'
-import { fromDateKey, formatHeadDate, toStamp } from '../lib/date'
-import { MOODS } from '../constants/taxonomy'
-import DetailPhoto from './detail/DetailPhoto'
-import Chip from '../components/Chip'
-import Button from '../components/Button'
-import OtherRecords from './detail/OtherRecords'
-import MusicPlayer from './detail/MusicPlayer'
-import { toWatchUrl } from '../lib/youtube'
+import { fromDateKey } from '../lib/date'
+import { recordsOn } from '../lib/records'
 import { isSameArtist, toArtistName } from '../lib/artist'
+import DetailCard from './detail/DetailCard'
+import OtherRecords from './detail/OtherRecords'
 import './Detail.css'
 
 const shortDate = (key) => key.slice(5).replace('-', '.')
-const stamp = (iso) =>
-    `${Number(iso.slice(5, 7))}월 ${Number(iso.slice(8, 10))}일 ${iso.slice(11, 16)}`
 
 const Detail = () => {
-    const { records, saveRecord, deleteRecord } = useRecords()
+    const { records } = useRecords()
     const { date } = useParams()
-    const [showDelete, setShowDelete] = useState(false)
-    const [videoBox, setVideoBox] = useState(null) // 전곡 영상이 들어갈 왼쪽 빈 상자
-    const [videoOn, setVideoOn] = useState(false) // true면 커버 대신 영상
     const navigate = useNavigate()
-    const sorted = records.toSorted((a, b) => a.date.localeCompare(b.date))
-    const index = sorted.findIndex((r) => r.date === date)
-    const record = sorted[index]
+    const location = useLocation()
+    const focusId = location.state?.focusId // 방금 저장한 기록 id (쓰기 화면에서 넘어옴)
 
-    if (!record) {
+    // 그날 기록 전부: 먼저 등록한 곡이 맨 위, 추가한 곡이 아래로 쌓임
+    const dayRecords = recordsOn(records, date)
+
+    // 방금 저장한 카드가 아래쪽이면 그 카드까지 스크롤
+    useEffect(() => {
+        if (!focusId) return
+        document.getElementById(`card-${focusId}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }, [focusId])
+
+    if (dayRecords.length === 0) {
         return (
             <div className='detail-page'>
                 <div className='detail-missing'>
@@ -43,18 +41,30 @@ const Detail = () => {
         )
     }
 
-    const prev = sorted[index - 1]
-    const next = sorted[index + 1]
-    const day = fromDateKey(record.date)
+    // 이전 · 다음은 기록이 있는 '날짜' 기준
+    const days = [...new Set(records.map((r) => r.date))].toSorted()
+    const index = days.indexOf(date)
+    const prev = days[index - 1]
+    const next = days[index + 1]
+    const day = fromDateKey(date)
     const month = day.getMonth() + 1
-    const moodInfo = MOODS.find((m) => m.id === record.mood) || MOODS[0]
-    const others = records
-        .filter((r) => isSameArtist(r.artist, record.artist) && r.date !== record.date)
-        .toSorted((a, b) => a.date.localeCompare(b.date))
-    const handleDelete = () => {
-        setShowDelete(false)
-        navigate('/calendar', { state: { year: day.getFullYear(), month } })
-        deleteRecord(record.date)
+
+    // 그날 곡들의 가수마다 "○○의 다른 기록" (그날 기록은 빼고)
+    const artists = [...new Set(dayRecords.map((r) => toArtistName(r.artist)))]
+    const otherGroups = artists
+        .map((artist) => ({
+            artist,
+            list: records
+                .filter((r) => isSameArtist(r.artist, artist) && r.date !== date)
+                .toSorted((a, b) => a.date.localeCompare(b.date)),
+        }))
+        .filter((g) => g.list.length > 0)
+
+    // 카드를 지웠을 때: 그날 마지막 곡이었으면 달력으로, 아니면 이 화면 그대로
+    const handleDeleted = () => {
+        if (dayRecords.length === 1) {
+            navigate('/calendar', { state: { year: day.getFullYear(), month } })
+        }
     }
 
     return (
@@ -71,9 +81,9 @@ const Detail = () => {
 
                 <div className='detail-nav'>
                     {prev ? (
-                        <Link to={`/record/${prev.date}`} className='detail-pill detail-num' aria-label={`이전 기록, ${shortDate(prev.date)}`}>
+                        <Link to={`/record/${prev}`} className='detail-pill detail-num' aria-label={`이전 기록, ${shortDate(prev)}`}>
                             <ChevronLeft size={16} />
-                            {shortDate(prev.date)}
+                            {shortDate(prev)}
                         </Link>
                     ) : (
                         <span className='detail-pill is-disabled'>
@@ -83,8 +93,8 @@ const Detail = () => {
                     )}
 
                     {next ? (
-                        <Link to={`/record/${next.date}`} className='detail-pill detail-num' aria-label={`다음 기록, ${shortDate(next.date)}`}>
-                            {shortDate(next.date)}
+                        <Link to={`/record/${next}`} className='detail-pill detail-num' aria-label={`다음 기록, ${shortDate(next)}`}>
+                            {shortDate(next)}
                             <ChevronRight size={16} />
                         </Link>
                     ) : (
@@ -96,84 +106,23 @@ const Detail = () => {
                 </div>
             </div>
 
-            <article className='detail-card'>
-                <span
-                    className='detail-glow'
-                    style={{ background: `radial-gradient(circle, ${moodInfo.soft}, transparent 70%)` }}
-                ></span>
-
-                <div className='detail-left'>
-                    {!videoOn && (
-                        <DetailPhoto photoUrl={record.photoUrl} coverUrl={record.coverUrl} moodInfo={moodInfo} />
-                    )}
-                    {/* 유튜브 영상은 숨기면 안 돼서 커버 자리에 보여 줌. 안은 MusicPlayer가 채움 */}
-                    <div ref={setVideoBox} className={`detail-video${videoOn ? ' is-on' : ''}`}></div>
-                </div>
-
-                <div className='detail-right'>
-                    <p className='detail-date'>{formatHeadDate(day)}</p>
-
-                    <div className='detail-title'>
-                        <h1 className='detail-song'>{record.song}</h1>
-                        <p className='detail-artist'>{record.artist}</p>
-                    </div>
-
-                    <div className='detail-chips'>
-                        <span
-                            className='detail-mood'
-                            style={{ backgroundColor: moodInfo.soft, color: moodInfo.ink }}
-                        >
-                            <span className='detail-mood-dot' style={{ backgroundColor: moodInfo.a }}></span>
-                            {moodInfo.label}
-                        </span>
-                        <Chip>{record.region} · {record.genre}</Chip>
-                        {record.tags.map((tag) => (
-                            <Chip key={tag} variant='tag'>{tag}</Chip>
-                        ))}
-                    </div>
-
-                    {record.story?.trim() && (
-                        <div className='detail-story'>
-                            <p>{record.story}</p>
-                        </div>
-                    )}
-
-                    <MusicPlayer
-                        key={record.date}
-                        musicUrl={record.musicUrl}
-                        previewUrl={record.previewUrl}
-                        song={record.song}
-                        artist={record.artist}
-                        onPickVideo={(video) => saveRecord({ ...record, musicUrl: toWatchUrl(video.id), updatedAt: toStamp(new Date()) })}
-                        videoBox={videoBox}
-                        onVideoShow={setVideoOn}
-                    />
-
-                    <p className='detail-stamp'>
-                        작성 {stamp(record.createdAt)}
-                        {record.updatedAt !== record.createdAt && ` · 수정 ${stamp(record.updatedAt)}`}
-                    </p>
-
-                    <div className='detail-actions'>
-                        <Button variant='secondary' to={`/write?date=${record.date}`}>
-                            <Pencil size={16} />
-                            수정
-                        </Button>
-                        <Button variant='danger-outline' onClick={() => setShowDelete(true)}>
-                            <Trash2 size={16} />
-                            삭제
-                        </Button>
-                    </div>
-                </div>
-            </article>
-            {others.length > 0 && <OtherRecords artist={toArtistName(record.artist)} records={others} />}
-            {showDelete && (
-                <DeleteModal
-                    record={record}
-                    onCancel={() => setShowDelete(false)}
-                    onConfirm={handleDelete}
-                />
+            {dayRecords.length > 1 && (
+                <p className='detail-count'>이날 기록한 곡 <span className='detail-count-num'>{dayRecords.length}</span></p>
             )}
+
+            {dayRecords.map((r) => (
+                <DetailCard key={r.id} record={r} onDeleted={handleDeleted} />
+            ))}
+
+            {/* 같은 날짜로 쓰기 화면을 열어서, 저장하면 위 카드 아래에 하나 더 쌓임 */}
+            <Link to={`/write?date=${date}`} className='detail-add'>
+                <Plus size={18} aria-hidden='true' />
+                이날 들은 곡 추가하기
+            </Link>
+
+            {otherGroups.map((g) => (
+                <OtherRecords key={g.artist} artist={g.artist} records={g.list} />
+            ))}
         </div>
     )
 }

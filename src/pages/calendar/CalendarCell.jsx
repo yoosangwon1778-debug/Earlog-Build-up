@@ -14,6 +14,9 @@ const CalendarCell = ({ cell, record, isToday }) => {
                 <Link to={`/record/${record.date}`} className='cell-link'>
                     <CoverArt mood={record.mood} coverUrl={record.coverUrl} photoUrl={record.photoUrl} size='100%' radius={14}>
                         <span className='cell-badge'>{day}</span>
+                        {record.dayCount > 1 && (
+                            <span className='cell-more' aria-label={`이날 ${record.dayCount}곡`}>+{record.dayCount - 1}</span>
+                        )}
                         <div className='cell-caption'>
                             <strong className='cell-song'>{record.song}</strong>
                             <span className='cell-artist'>{record.artist}</span>

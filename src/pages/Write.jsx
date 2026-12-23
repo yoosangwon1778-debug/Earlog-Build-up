@@ -9,6 +9,7 @@ import MoodPicker from './write/MoodPicker'
 import SongSearch from './write/SongSearch'
 import { getYoutubeId, toWatchUrl, youtubeThumb } from '../lib/youtube'
 import { toArtistName } from '../lib/artist'
+import { newRecordId, recordsOn } from '../lib/records'
 import VideoSearch from '../components/VideoSearch'
 import { X } from 'lucide-react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
@@ -17,12 +18,13 @@ import './Write.css'
 
 const Write = () => {
   const [searchParams] = useSearchParams()
-  const editDate = searchParams.get('date')
+  const editId = searchParams.get('edit') // 수정: ?edit=기록id
+  const dateParam = searchParams.get('date') // 새로 쓰기: ?date=2026-12-20 (달력 빈 날 · 상세 화면 추가하기)
   const { records, saveRecord } = useRecords()
-  const editing = records.find((r) => r.date === editDate)
+  const editing = records.find((r) => r.id === editId)
   const [form, setForm] = useState(() => {
-    // 달력에서 빈 날을 누르면 ?date=2026-12-20 으로 와서 그 날짜로 시작 (모양이 이상하면 오늘)
-    const startDate = /^\d{4}-\d{2}-\d{2}$/.test(editDate || '') ? editDate : toDateKey(new Date())
+    // ?date=가 있으면 그 날짜로 시작 (모양이 이상하면 오늘)
+    const startDate = /^\d{4}-\d{2}-\d{2}$/.test(dateParam || '') ? dateParam : toDateKey(new Date())
     const blank = {
       date: startDate,
       song: '',
@@ -42,8 +44,12 @@ const Write = () => {
   const [tagInput, setTagInput] = useState('')
   const [errors, setErrors] = useState({})
   const navigate = useNavigate()
-  const existing = records.find((r) => r.date === form.date)
-  const isEditing = editing && form.date === editing.date
+  const isEditing = Boolean(editing)
+  // 이 날짜에 이미 있는 기록 (지금 고치는 기록은 빼고) → 저장하면 그 아래에 이어서 쌓임
+  const sameDay = recordsOn(records, form.date).filter((r) => r.id !== editing?.id)
+  // 취소: 고치던 기록 · 추가하려던 날의 상세 화면으로, 아니면 달력으로
+  const backDate = editing?.date || (dateParam && recordsOn(records, dateParam).length > 0 ? dateParam : '')
+  const cancelTo = backDate ? `/record/${backDate}` : '/calendar'
 
   const update = (key, value) => {
     setForm({ ...form, [key]: value })
@@ -100,17 +106,19 @@ const Write = () => {
     if (Object.keys(next).length > 0) return
 
     const now = toStamp(new Date())
+    const id = editing?.id || newRecordId(form.date)
     saveRecord({
       ...form,
       song: form.song.trim(),
       artist: form.artist.trim(),
       story: form.story.trim(),
       musicUrl: form.musicUrl.trim(),
-      id: existing?.id || `r-${form.date}`,
-      createdAt: existing?.createdAt || now,
+      id,
+      coverChecked: true, // 사용자가 직접 저장한 기록 → 커버 자동 채우기 대상에서 빼기 ('커버 빼기' 존중)
+      createdAt: editing?.createdAt || now,
       updatedAt: now,
     })
-    navigate(`/record/${form.date}`)
+    navigate(`/record/${form.date}`, { state: { focusId: id } }) // 상세 화면에서 이 카드로 스크롤
   }
 
   return (
@@ -120,14 +128,14 @@ const Write = () => {
           <p className='write-date'>{formatHeadDate(fromDateKey(form.date))}</p>
           <h1 className='write-title'>{isEditing ? '기록 수정하기' : '노래 기록하기'}</h1>
         </div>
-        <p className='write-note'>하루에 한 곡만 남길 수 있어요 · 같은 날짜는 수정으로 바뀌어요</p>
+        <p className='write-note'>하루에 여러 곡을 기록할 수 있어요 · 달력에는 그날 처음 기록한 곡이 보여요</p>
       </div>
       <form className='write-body' onSubmit={handleSubmit}>
         <PhotoDrop value={form.photoUrl} onChange={(url) => update('photoUrl', url)} />
         <div className='write-card'>
-          {existing && !isEditing && (
+          {!isEditing && sameDay.length > 0 && (
             <p className='write-exists'>
-              이 날짜에는 이미 「{existing.song}」 기록이 있어요. 저장하면 이 기록으로 바뀌어요.
+              이 날짜에는 이미 「{sameDay[0].song}」{sameDay.length > 1 && ` 외 ${sameDay.length - 1}곡`}이 있어요. 저장하면 그 아래에 이어서 쌓여요.
             </p>
           )}
           <SongSearch
@@ -265,7 +273,7 @@ const Write = () => {
             )}
           </div>
           <div className='write-actions'>
-            <Button variant='secondary' to={isEditing ? `/record/${editing.date}` : '/calendar'}>취소</Button>
+            <Button variant='secondary' to={cancelTo}>취소</Button>
             <Button type='submit'>저장하기</Button>
           </div>
         </div>
@@ -277,7 +285,7 @@ const Write = () => {
 
 const WritePage = () => {
   const [searchParams] = useSearchParams()
-  return <Write key={searchParams.get('date') || 'new'} />
+  return <Write key={searchParams.get('edit') || searchParams.get('date') || 'new'} />
 }
 
 export default WritePage

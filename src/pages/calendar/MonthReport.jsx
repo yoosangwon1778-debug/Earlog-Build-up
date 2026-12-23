@@ -2,7 +2,8 @@ import { MOODS } from '../../constants/taxonomy'
 import './MonthReport.css'
 
 const getLongestStreak = (monthRecords) => {
-  const days = monthRecords.map((r) => Number(r.date.slice(8))).sort((a, b) => a - b)
+  // 하루에 곡이 여러 개여도 날짜는 한 번만 셈 (Set으로 겹친 날짜 빼기)
+  const days = [...new Set(monthRecords.map((r) => Number(r.date.slice(8))))].sort((a, b) => a - b)
   let best = 0
   let run = 0
   let prev = 0

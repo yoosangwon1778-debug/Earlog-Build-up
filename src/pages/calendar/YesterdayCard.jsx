@@ -8,8 +8,8 @@ import './YesterdayCard.css'
 const WAVE = [10, 18, 12, 24, 16, 20, 10, 22, 14, 8, 12, 16, 10, 20, 12, 8, 14, 18, 10, 12, 8, 16, 10, 12, 8, 6]
 const WAVE_ON = 10
 
-const YesterdayCard = ({ record, date }) => {
-  const label = `어제의 한 곡 · ${formatKoreanDate(date)}`
+const YesterdayCard = ({ record, count = 0, date }) => {
+  const label = `${count > 1 ? `어제 들은 ${count}곡` : '어제의 한 곡'} · ${formatKoreanDate(date)}`
 
   if (!record) {
     return (

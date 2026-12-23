@@ -7,7 +7,8 @@ import CoverArt from './CoverArt'
 
 const Sidebar = () => {
   const { records } = useRecords()
-  const recent = [...records].sort((a, b) => b.date.localeCompare(a.date))[0]
+  // 가장 최근 날짜, 같은 날이면 가장 나중에 등록한 곡
+  const recent = [...records].sort((a, b) => b.date.localeCompare(a.date) || (b.createdAt || '').localeCompare(a.createdAt || ''))[0]
   const nickname = "상원"
   const navigate = useNavigate()
   return (

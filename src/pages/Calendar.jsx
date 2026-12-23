@@ -5,6 +5,7 @@ import YesterdayCard from './calendar/YesterdayCard'
 import { useRecords } from '../contexts/RecordsContext'
 import MonthReport from './calendar/MonthReport'
 import { toDateKey, toMonthKey } from '../lib/date'
+import { recordsOn } from '../lib/records'
 import CalendarGrid from './calendar/CalendarGrid'
 import { useLocation } from 'react-router-dom'
 import './Calendar.css'
@@ -22,7 +23,7 @@ const Calendar = () => {
   const [month, setMonth] = useState(location.state?.month || today.getMonth() + 1)
   const yesterday = new Date(today)
   yesterday.setDate(today.getDate() - 1)
-  const yesterdayRecord = records.find((r) => r.date === toDateKey(yesterday))
+  const yesterdayRecords = recordsOn(records, toDateKey(yesterday)) // 어제 곡들 (처음 등록한 곡이 맨 앞)
   const monthRecords = records.filter((r) => r.date.startsWith(toMonthKey(year, month)))
 
   const goPrev = () => {
@@ -50,7 +51,7 @@ const Calendar = () => {
         <Segmented items={VIEWS} />
       </div>
       <div className='calendar-top'>
-        <YesterdayCard record={yesterdayRecord} date={yesterday} />
+        <YesterdayCard record={yesterdayRecords[0]} count={yesterdayRecords.length} date={yesterday} />
         <MonthReport month={month} monthRecords={monthRecords} />
       </div>
       <CalendarGrid year={year} month={month} monthRecords={monthRecords} todayKey={toDateKey(today)} />

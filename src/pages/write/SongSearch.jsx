@@ -1,45 +1,18 @@
-import React, { useEffect, useState } from 'react'
+import React, { useState } from 'react'
 import { Search, X } from 'lucide-react'
-import { searchTracks } from '../../lib/music'
 import PreviewPlayer from '../../components/PreviewPlayer'
+import { useTrackSearch } from '../../hooks/useTrackSearch'
 import './SongSearch.css'
 
 // 곡 검색: 고르면 곡명 · 아티스트 · 앨범 커버를 채워요 (직접 입력도 그대로 가능)
 const SongSearch = ({ song, artist, coverUrl, previewUrl, onPick, onClearCover }) => {
   const [term, setTerm] = useState('')
-  const [results, setResults] = useState([])
-  const [status, setStatus] = useState('idle') // idle · loading · done · error
-
-  const keyword = term.trim()
-  const isOpen = keyword.length >= 2
-
-  useEffect(() => {
-    if (keyword.length < 2) return
-    let ignore = false // 늦게 온 예전 결과는 버리기
-    const timer = setTimeout(async () => {
-      setStatus('loading')
-      try {
-        const tracks = await searchTracks(keyword)
-        if (ignore) return
-        setResults(tracks)
-        setStatus('done')
-      } catch {
-        if (ignore) return
-        setResults([])
-        setStatus('error')
-      }
-    }, 400) // 입력이 0.4초 멈추면 검색
-    return () => {
-      ignore = true
-      clearTimeout(timer)
-    }
-  }, [keyword])
+  const { results, status, isOpen, reset } = useTrackSearch(term)
 
   const pick = (track) => {
     onPick(track)
     setTerm('')
-    setResults([])
-    setStatus('idle')
+    reset()
   }
 
   return (

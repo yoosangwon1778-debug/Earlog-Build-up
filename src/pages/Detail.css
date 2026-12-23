@@ -178,3 +178,43 @@
     height: 100%;
     border: 0;
 }
+
+/* 하루에 곡이 여러 개일 때 카드 위 "이날 기록한 곡 3" */
+.detail-count {
+    margin-bottom: -8px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.detail-count-num {
+    margin-left: 4px;
+    font-family: var(--font-num);
+    color: var(--accent-text);
+}
+
+/* 카드가 쌓이는 맨 아래 "+ 이날 들은 곡 추가하기" (점선 = 아직 빈 자리) */
+.detail-add {
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 1.5px dashed var(--border-strong);
+    border-radius: 28px;
+    background: transparent;
+    color: var(--accent-text);
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.detail-add:hover,
+.detail-add:focus-visible {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+}
+
+/* 방금 저장한 카드로 스크롤할 때 위에 조금 여유 */
+.detail-card {
+    scroll-margin-top: 24px;
+}

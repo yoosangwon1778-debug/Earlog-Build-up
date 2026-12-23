@@ -26,6 +26,7 @@ const RecordCard = ({ record }) => {
         <div className='record-card-chips'>
           <Chip variant='mood-soft' mood={record.mood} />
           <Chip>{record.region} · {record.genre}</Chip>
+          {record.dayCount > 1 && <span className='record-card-more'>+{record.dayCount - 1}곡</span>}
         </div>
         <p className='record-card-song'>{record.song}</p>
         <p className='record-card-artist'>{record.artist}</p>
