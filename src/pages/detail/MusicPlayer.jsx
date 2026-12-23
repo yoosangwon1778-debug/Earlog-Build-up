@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { Play, Pause, Volume2, VolumeX, X } from 'lucide-react'
 import { getYoutubeId, loadYoutubeApi } from '../../lib/youtube'
+import { getDeezerPreview } from '../../lib/music'
 import VideoSearch from '../../components/VideoSearch'
 import './MusicPlayer.css'
 
@@ -11,12 +12,16 @@ const toTime = (sec) => {
 }
 
 // 우리가 디자인한 플레이어 블록 하나로 두 가지 소리를 틀어요
-// - 미리듣기: iTunes 30초 파일 → 숨은 <audio>로 재생 (소리 파일이라 우리 플레이어로 틀어도 됨)
+// - 미리듣기: 30초 파일 → 숨은 <audio>로 재생 (소리 파일이라 우리 플레이어로 틀어도 됨)
+//   iTunes 곡은 previewUrl(주소)로, Deezer 곡은 deezerId로 받아서 재생할 때 주소를 새로 받아 옴 (Deezer 주소는 15분 뒤 막힘)
 // - 전곡: 유튜브 영상 → IFrame Player API로 조종. 영상은 숨기면 안 돼서 앨범 커버 자리(videoBox)에 보여 줌
 // videoBox: Detail 왼쪽 칸의 빈 상자 / onVideoShow(true · false): 커버 ↔ 영상 바꾸기
-const MusicPlayer = ({ musicUrl, previewUrl, song, artist, onPickVideo, videoBox, onVideoShow }) => {
+const FRESH_MS = 10 * 60 * 1000 // Deezer 주소는 15분 유효 → 10분 지나면 새로 받기
+
+const MusicPlayer = ({ musicUrl, previewUrl, deezerId, song, artist, onPickVideo, videoBox, onVideoShow }) => {
+  const hasPreview = Boolean(previewUrl || deezerId) // iTunes 주소나 Deezer 곡 번호 중 하나라도 있으면 미리듣기
   const videoId = getYoutubeId(musicUrl)
-  const [source, setSource] = useState(previewUrl ? 'preview' : 'full') // preview · full
+  const [source, setSource] = useState(hasPreview ? 'preview' : 'full') // preview · full
 
   // 미리듣기 상태
   const audioRef = useRef(null)
@@ -24,6 +29,8 @@ const MusicPlayer = ({ musicUrl, previewUrl, song, artist, onPickVideo, videoBox
   const [pTime, setPTime] = useState(0)
   const [pLength, setPLength] = useState(30)
   const [pFailed, setPFailed] = useState(false)
+  const fetchedAtRef = useRef(0) // Deezer 주소를 받은 시간
+  const resumeAtRef = useRef(0) // 주소를 새로 받았을 때 이어서 재생할 위치
 
   // 전곡(유튜브) 상태
   const ytRef = useRef(null) // YT.Player
@@ -145,6 +152,11 @@ const MusicPlayer = ({ musicUrl, previewUrl, song, artist, onPickVideo, videoBox
     const audio = audioRef.current
     if (audio.paused) {
       try {
+        if (!previewUrl && deezerId && Date.now() - fetchedAtRef.current > FRESH_MS) {
+          resumeAtRef.current = audio.currentTime
+          audio.src = await getDeezerPreview(deezerId)
+          fetchedAtRef.current = Date.now()
+        }
         await audio.play()
       } catch (err) {
         if (err.name !== 'NotAllowedError') setPFailed(true)
@@ -193,10 +205,10 @@ const MusicPlayer = ({ musicUrl, previewUrl, song, artist, onPickVideo, videoBox
 
   return (
     <div className='song-player'>
-      {previewUrl && (
+      {hasPreview && (
         <audio
           ref={audioRef}
-          src={previewUrl}
+          src={previewUrl || undefined}
           preload='none'
           onPlay={() => setPPlaying(true)}
           onPause={() => setPPlaying(false)}
@@ -205,13 +217,19 @@ const MusicPlayer = ({ musicUrl, previewUrl, song, artist, onPickVideo, videoBox
             setPTime(0)
           }}
           onTimeUpdate={(e) => setPTime(e.target.currentTime)}
-          onLoadedMetadata={(e) => setPLength(e.target.duration || 30)}
+          onLoadedMetadata={(e) => {
+            setPLength(e.target.duration || 30)
+            if (resumeAtRef.current) {
+              e.target.currentTime = resumeAtRef.current
+              resumeAtRef.current = 0
+            }
+          }}
           onError={() => setPFailed(true)}
         />
       )}
 
       <div className='song-player-head'>
-        {previewUrl ? (
+        {hasPreview ? (
           <div className='song-player-tabs' role='tablist' aria-label='듣는 방법'>
             <button
               type='button'

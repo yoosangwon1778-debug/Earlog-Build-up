@@ -37,7 +37,7 @@ const TrackSearchBox = ({ id, placeholder, disabled = false, autoFocus = false, 
           {status === 'done' && results.length > 0 && (
             <ul className='song-search-list'>
               {results.map((t) => (
-                <li key={t.externalId}>
+                <li key={`${t.source}-${t.externalId}`}>
                   <button type='button' className='song-search-item' onClick={() => pick(t)}>
                     <img className='song-search-thumb' src={t.coverUrl} alt='' loading='lazy' />
                     <span className='song-search-text'>

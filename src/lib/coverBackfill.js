@@ -8,10 +8,11 @@ import { toArtistName } from './artist'
 export const needsCover = (record) => !record.coverUrl && !record.coverChecked && record.song && record.artist
 
 // "곡명 가수"로 검색해서 가수가 같은 첫 곡의 커버 · 미리듣기를 돌려줌 (못 찾으면 null)
+// Deezer 곡이면 미리듣기 주소는 비어 있고 곡 번호(deezerId)가 있음 → 재생할 때 주소를 새로 받음
 // 검색이 실패(인터넷 끊김 등)하면 오류를 그대로 던져서, 부르는 쪽이 다음에 다시 시도하게 함
 export const findCover = async (record) => {
   const tracks = await searchTracks(`${record.song} ${record.artist}`)
   const match = tracks.find((t) => toArtistName(t.artist) === toArtistName(record.artist))
   if (!match) return null
-  return { coverUrl: match.coverUrl, previewUrl: match.previewUrl }
+  return { coverUrl: match.coverUrl, previewUrl: match.previewUrl, deezerId: match.deezerId }
 }

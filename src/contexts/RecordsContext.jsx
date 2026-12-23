@@ -37,6 +37,8 @@ export const RecordsProvider = ({ children }) => {
                                 ...r,
                                 coverUrl: found?.coverUrl || '',
                                 previewUrl: r.previewUrl || found?.previewUrl || '',
+                                // 미리듣기가 아직 없을 때만 Deezer 곡 번호도 (있던 미리듣기는 그대로)
+                                deezerId: r.deezerId || (r.previewUrl ? '' : found?.deezerId || ''),
                                 coverChecked: true, // 찾았든 못 찾았든 다시 찾지 않음
                             }
                             : r

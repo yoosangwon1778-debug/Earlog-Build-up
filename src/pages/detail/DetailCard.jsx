@@ -74,6 +74,7 @@ const DetailCard = ({ record, onDeleted }) => {
         <MusicPlayer
           musicUrl={record.musicUrl}
           previewUrl={record.previewUrl}
+          deezerId={record.deezerId}
           song={record.song}
           artist={record.artist}
           onPickVideo={(video) => saveRecord({ ...record, musicUrl: toWatchUrl(video.id), updatedAt: toStamp(new Date()) })}

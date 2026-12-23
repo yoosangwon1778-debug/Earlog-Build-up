@@ -38,6 +38,7 @@ const Write = () => {
       coverUrl: '',
       musicUrl: '',
       previewUrl: '',
+      deezerId: '', // Deezer 곡이면 미리듣기 주소 대신 곡 번호 (재생할 때 주소를 새로 받음)
     }
     return editing ? { ...blank, ...editing } : blank
   })
@@ -70,6 +71,7 @@ const Write = () => {
       artist: toArtistName(track.artist), // 'IU' → '아이유'처럼 Earlog에서 쓰는 이름으로
       coverUrl: track.coverUrl,
       previewUrl: track.previewUrl,
+      deezerId: track.deezerId,
     })
   }
 
@@ -143,6 +145,7 @@ const Write = () => {
             artist={form.artist}
             coverUrl={form.coverUrl}
             previewUrl={form.previewUrl}
+            deezerId={form.deezerId}
             onPick={pickTrack}
             onClearCover={() => update('coverUrl', '')}
           />
