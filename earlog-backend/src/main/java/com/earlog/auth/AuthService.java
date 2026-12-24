@@ -31,4 +31,13 @@ public class AuthService {
         User user = new User(request.email(), passwordHash, request.nickname());
         return UserResponse.from(userRepository.save(user));
     }
+
+    @Transactional(readOnly = true)
+    public UserResponse login(LoginRequest request) {
+        User user = userRepository.findByEmail(request.email()).orElse(null);
+        if (user == null || !passwordEncoder.matches(request.password(), user.getPasswordHash())) {
+            throw new FieldErrorException("password", "이메일 또는 비밀번호가 맞지 않아요");
+        }
+        return UserResponse.from(user);
+    }
 }
