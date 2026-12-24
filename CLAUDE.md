@@ -44,7 +44,7 @@
 React(Vite) + React Router로 바로 시작. 반복되는 부분은 컴포넌트로 묶어서 작성.
 
 - 데이터는 당분간 **localStorage**에 저장. 저장·불러오기 코드는 `src/lib/storage.js` 한 파일에 모아서, 나중에 서버로 바꿀 때 그 파일만 고치면 되게 함
-- 로그인·회원가입은 화면만 만들고 실제 로그인 연결은 나중에
+- 로그인·회원가입은 서버(`earlog-backend`)와 연결됨 (12/24). 서버 요청은 `src/lib/api.js`, 로그인한 회원은 `src/contexts/AuthContext.jsx`의 `useAuth()`에서만 가져다 씀
 
 ## Git
 
