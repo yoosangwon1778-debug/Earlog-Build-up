@@ -84,6 +84,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 8px;
     margin-top: 18px;
     padding: 0 4px;
 }
@@ -91,9 +92,11 @@
     display: flex;
     align-items: center;
     gap: 10px;
+    min-width: 0;
 }
 .profile-avatar {
     display: flex;
+    flex: none;
     justify-content: center;
     align-items: center;
     width: 32px;
@@ -106,8 +109,18 @@
 }
 .profile-name {
     font-weight: 700;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.logout-error {
+    margin-top: 18px;
+    padding: 0 4px;
+    font-size: 13px;
+    color: var(--danger);
 }
 .logout-btn {
+    flex: none;
     background:none;
     border: 0;
     font-size: 13px;

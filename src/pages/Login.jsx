@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useRef, useState } from 'react'
 import AuthLayout from './auth/AuthLayout'
 import AuthIntro from './auth/AuthIntro'
 import LoginCovers from './auth/LoginCovers'
@@ -7,23 +7,44 @@ import Button from '../components/Button'
 import AuthField from './auth/AuthField'
 import AuthHead from './auth/AuthHead'
 import { checkEmail } from './auth/authCheck'
+import { useAuth } from '../contexts/AuthContext'
 
-// 실제 로그인 연결은 나중에: 지금은 칸만 확인하고 달력으로 보내요
 const Login = () => {
   const navigate = useNavigate()
+  const { login } = useAuth()
   const [email, setEmail] = useState('')
   const [pw, setPw] = useState('')
   const [errors, setErrors] = useState({})
+  const [notice, setNotice] = useState('')
+  const sendingRef = useRef(false)
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e?.preventDefault()
+    if (sendingRef.current) return
+    setNotice('')
     const next = {}
     const emailError = checkEmail(email)
     if (emailError) next.email = emailError
     if (!pw) next.pw = '비밀번호를 적어 주세요'
     setErrors(next)
     if (Object.keys(next).length > 0) return
-    navigate('/calendar')
+
+    sendingRef.current = true
+    try {
+      await login({ email: email.trim(), password: pw })
+      navigate('/calendar')
+    } catch (error) {
+      setErrors(error.fields)
+      if (Object.keys(error.fields).length === 0) setNotice(error.message)
+    } finally {
+      sendingRef.current = false
+    }
+  }
+
+  const handleKakao = () => {
+    if (sendingRef.current) return
+    setErrors({})
+    setNotice('카카오 로그인은 아직 준비 중이에요')
   }
 
   return (
@@ -62,11 +83,12 @@ const Login = () => {
           <button type='submit' hidden />
         </form>
         <div className='auth-actions'>
+          {notice && <p className='auth-error' role='alert'>{notice}</p>}
           <Button full onClick={handleSubmit}>로그인</Button>
           <div className='auth-divider' aria-hidden='true'>
             <span></span>또는<span></span>
           </div>
-          <Button variant='kakao' to='/calendar' full>
+          <Button variant='kakao' onClick={handleKakao} full>
             <svg width='20' height='20' viewBox='0 0 24 24' fill='#191919' aria-hidden='true'>
               <path d='M12 3C6.48 3 2 6.58 2 11c0 2.83 1.84 5.31 4.6 6.72l-.94 3.43c-.08.3.26.54.52.37l4.1-2.72c.57.07 1.14.1 1.72.1 5.52 0 10-3.58 10-8S17.52 3 12 3z' />
             </svg>

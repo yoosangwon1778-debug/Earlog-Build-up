@@ -1,16 +1,33 @@
-import { Link, NavLink, useNavigate } from 'react-router-dom'
+import { useRef, useState } from 'react'
+import { Link, NavLink } from 'react-router-dom'
 import { Plus, Calendar, List, User, CircleDot } from 'lucide-react'
 import logo from '../assets/logo.svg'
 import './Sidebar.css'
 import { useRecords } from '../contexts/RecordsContext'
+import { useAuth } from '../contexts/AuthContext'
 import CoverArt from './CoverArt'
 
 const Sidebar = () => {
   const { records } = useRecords()
+  const { user, logout } = useAuth()
+  const [logoutError, setLogoutError] = useState('')
+  const sendingRef = useRef(false)
   // 가장 최근 날짜, 같은 날이면 가장 나중에 등록한 곡
   const recent = [...records].sort((a, b) => b.date.localeCompare(a.date) || (b.createdAt || '').localeCompare(a.createdAt || ''))[0]
-  const nickname = "상원"
-  const navigate = useNavigate()
+
+  const handleLogout = async () => {
+    if (sendingRef.current) return
+    setLogoutError('')
+    sendingRef.current = true
+    try {
+      await logout()
+    } catch (error) {
+      setLogoutError(error.message)
+    } finally {
+      sendingRef.current = false
+    }
+  }
+
   return (
     <aside className='sidebar'>
       <Link to='/calendar' className='sidebar-logo'>
@@ -53,13 +70,13 @@ const Sidebar = () => {
           </Link>
         )}
 
+        {logoutError && <p className='logout-error' role='alert'>{logoutError}</p>}
         <div className="profile-row">
           <Link to='/profile' className='profile-link'>
-            <span className="profile-avatar">{nickname[0]}</span>
-            <span className="profile-name">{nickname}님</span>
+            <span className="profile-avatar">{[...user.nickname][0]}</span>
+            <span className="profile-name">{user.nickname}님</span>
           </Link>
-          {/* 실제 로그아웃 연결은 나중에: 지금은 첫 화면(랜딩)으로 */}
-          <button type='button' className='logout-btn' onClick={() => navigate('/')}>로그아웃</button>
+          <button type='button' className='logout-btn' onClick={handleLogout}>로그아웃</button>
         </div>
       </div>
     </aside>

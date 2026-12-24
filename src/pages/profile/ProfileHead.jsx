@@ -12,7 +12,7 @@ const ProfileHead = ({ nickname, email, since }) => {
       </svg>
 
       <div className='profile-head-who'>
-        <span className='profile-head-avatar' aria-hidden='true'>{nickname[0]}</span>
+        <span className='profile-head-avatar' aria-hidden='true'>{[...nickname][0]}</span>
         <div className='profile-head-text'>
           <h1 className='profile-head-name'>{nickname}</h1>
           <p className='profile-head-meta'>

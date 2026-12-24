@@ -1,5 +1,6 @@
 import React from 'react'
 import { useRecords } from '../contexts/RecordsContext'
+import { useAuth } from '../contexts/AuthContext'
 import ProfileHead from './profile/ProfileHead'
 import { MOODS } from '../constants/taxonomy'
 import { getStreaks, countBy } from '../lib/stats'
@@ -10,11 +11,9 @@ import MoodSpread from './profile/MoodSpread'
 import TopGenres from './profile/TopGenres'
 import './Profile.css'
 
-const NICKNAME = '상원'
-const EMAIL = 'sw@example.com'
-
 const Profile = () => {
   const { records } = useRecords()
+  const { user } = useAuth()
   const firstDate = records.map((r) => r.date).toSorted()[0]
   const since = firstDate
     ? `${firstDate.slice(0, 4)}년 ${Number(firstDate.slice(5, 7))}월부터`
@@ -45,7 +44,7 @@ const Profile = () => {
 
   return (
     <div className='profile-page'>
-      <ProfileHead nickname={NICKNAME} email={EMAIL} since={since} />
+      <ProfileHead nickname={user.nickname} email={user.email} since={since} />
       <StatCards
         total={records.length}
         since={since}
