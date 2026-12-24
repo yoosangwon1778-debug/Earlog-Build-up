@@ -49,4 +49,7 @@ public class User {
     public String getNickname(){
         return nickname;
     }
+    public void changeNickname(String nickname) {
+        this.nickname=nickname;
+    }
 }
