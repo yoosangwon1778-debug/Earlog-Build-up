@@ -2,13 +2,16 @@ package com.earlog.record;
 
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.authentication;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import com.earlog.user.User;
 import com.earlog.user.UserRepository;
+import com.jayway.jsonpath.JsonPath;
 import jakarta.persistence.EntityManager;
 import java.util.List;
 import org.hamcrest.Matchers;
@@ -169,5 +172,65 @@ class RecordTest {
         create(me, BODY.replace("눈이 왔다", "가".repeat(2000))).andExpect(status().isCreated());
         create(me, BODY.replace("눈이 왔다", "가".repeat(2001)))
                 .andExpect(status().isBadRequest()).andExpect(jsonPath("$.story").exists());
+    }
+
+    // 기록 하나를 저장하고 번호를 돌려줘요
+    Long createdId() throws Exception {
+        String json = create(me, BODY).andReturn().getResponse().getContentAsString();
+        return ((Number) JsonPath.read(json, "$.id")).longValue();
+    }
+
+    ResultActions update(Long userId, Long id, String body) throws Exception {
+        return mockMvc.perform(put("/api/records/" + id).with(csrf()).with(loginAs(userId))
+                .contentType(MediaType.APPLICATION_JSON).content(body));
+    }
+
+    ResultActions remove(Long userId, Long id) throws Exception {
+        return mockMvc.perform(delete("/api/records/" + id).with(csrf()).with(loginAs(userId)));
+    }
+
+    // 내 기록을 수정하면 DB까지 바뀌고, 기록이 늘어나지 않는지
+    @Test
+    void updatesMyRecord() throws Exception {
+        Long id = createdId();
+        update(me, id, BODY.replace("봄날", "밤편지").replace("[\"새벽\",\"퇴근길\"]", "[\"산책\"]"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.id").value(id));
+
+        list(me)
+                .andExpect(jsonPath("$.length()").value(1))
+                .andExpect(jsonPath("$[0].song").value("밤편지"))
+                .andExpect(jsonPath("$[0].tags", Matchers.contains("산책")));
+    }
+
+    // 잘못된 값으로 수정하면 막고, 원래 내용이 남는지
+    @Test
+    void rejectsWrongUpdate() throws Exception {
+        Long id = createdId();
+        update(me, id, BODY.replace("봄날", " "))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.song").value("곡명을 적어 주세요"));
+
+        list(me).andExpect(jsonPath("$[0].song").value("봄날"));
+    }
+
+    // 내 기록을 지우면 목록에서 사라지고, 또 지우면 404인지
+    @Test
+    void deletesMyRecord() throws Exception {
+        Long id = createdId();
+        remove(me, id).andExpect(status().isNoContent());
+
+        list(me).andExpect(jsonPath("$.length()").value(0));
+        remove(me, id).andExpect(status().isNotFound());
+    }
+
+    // 다른 사람은 내 기록을 고치거나 지울 수 없고(404), 내 기록은 그대로인지
+    @Test
+    void cannotTouchOtherRecords() throws Exception {
+        Long id = createdId();
+        update(other, id, BODY.replace("봄날", "바뀜")).andExpect(status().isNotFound());
+        remove(other, id).andExpect(status().isNotFound());
+
+        list(me).andExpect(jsonPath("$[0].song").value("봄날"));
     }
 }

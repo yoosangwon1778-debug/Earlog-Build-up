@@ -26,4 +26,16 @@ public class RecordController {
     public RecordResponse create(@AuthenticationPrincipal Long userId, @Valid @RequestBody RecordRequest request) {
         return recordService.create(userId, request);
     }
+
+    @PutMapping("/{id}")
+    public RecordResponse update(@AuthenticationPrincipal Long userId, @PathVariable Long id,
+                                 @Valid @RequestBody RecordRequest request) {
+        return recordService.update(userId, id, request);
+    }
+
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void delete(@AuthenticationPrincipal Long userId, @PathVariable Long id) {
+        recordService.delete(userId, id);
+    }
 }

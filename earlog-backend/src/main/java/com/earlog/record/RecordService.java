@@ -1,8 +1,10 @@
 package com.earlog.record;
 
 import java.util.List;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
 
 @Service
 public class RecordService {
@@ -25,5 +27,22 @@ public class RecordService {
     public RecordResponse create(Long userId, RecordRequest request) {
         SongRecord record = songRecordRepository.save(new SongRecord(userId, request));
         return RecordResponse.from(record);
+    }
+
+    @Transactional
+    public RecordResponse update(Long userId, Long id, RecordRequest request) {
+        SongRecord record = findMine(userId, id);
+        record.change(request);
+        return RecordResponse.from(songRecordRepository.saveAndFlush(record));
+    }
+
+    @Transactional
+    public void delete(Long userId, Long id) {
+        songRecordRepository.delete(findMine(userId, id));
+    }
+
+    private SongRecord findMine(Long userId, Long id) {
+        return songRecordRepository.findByIdAndUserId(id, userId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
     }
 }
