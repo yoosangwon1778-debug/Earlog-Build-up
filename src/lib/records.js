@@ -6,7 +6,7 @@ import { toStamp } from './date'
 export const byDateThenCreated = (a, b) =>
   a.date.localeCompare(b.date) ||
   (a.createdAt || '').localeCompare(b.createdAt || '') ||
-  a.id.localeCompare(b.id)
+  String(a.id).localeCompare(String(b.id), undefined, { numeric: true })
 
 // 그날 기록 전부 (먼저 등록한 곡이 맨 앞)
 export const recordsOn = (records, date) =>

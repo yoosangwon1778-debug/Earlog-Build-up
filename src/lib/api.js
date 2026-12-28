@@ -1,15 +1,27 @@
 const OFFLINE_MESSAGE = '서버에 연결하지 못했어요. 잠시 후 다시 시도해 주세요'
 const FAILED_MESSAGE = '요청을 처리하지 못했어요. 잠시 후 다시 시도해 주세요'
 
-const FIELD_NAMES = { email: 'email', password: 'pw', nickname: 'nick' }
+const RECORD_FIELDS = [
+  'date', 'song', 'artist', 'region', 'genre', 'mood', 'story', 'tags',
+  'photoUrl', 'coverUrl', 'musicUrl', 'previewUrl', 'deezerId', 'coverChecked',
+]
+
+const FIELD_NAMES = {
+  email: 'email',
+  password: 'pw',
+  nickname: 'nick',
+  photo: 'photo',
+  ...Object.fromEntries(RECORD_FIELDS.map((name) => [name, name])),
+}
 
 const createError = (message, status, fields = {}) =>
   Object.assign(new Error(message), { status, fields })
 
 const toFields = (body) => {
   const fields = {}
-  for (const [name, text] of Object.entries(body)) {
-    if (FIELD_NAMES[name]) fields[FIELD_NAMES[name]] = text
+  for (const [key, text] of Object.entries(body)) {
+    const name = FIELD_NAMES[key.replace(/\[\d+\]$/, '')]
+    if (name) fields[name] = text
   }
   return fields
 }
@@ -20,13 +32,18 @@ const getCsrfToken = () => {
 }
 
 const send = async (method, path, body) => {
+  const isForm = body instanceof FormData
   const headers = {}
-  if (body) headers['Content-Type'] = 'application/json'
+  if (body && !isForm) headers['Content-Type'] = 'application/json'
   if (method !== 'GET') headers['X-XSRF-TOKEN'] = getCsrfToken()
 
   let res
   try {
-    res = await fetch(path, { method, headers, body: body && JSON.stringify(body) })
+    res = await fetch(path, {
+      method,
+      headers,
+      body: body && !isForm ? JSON.stringify(body) : body,
+    })
   } catch {
     throw createError(OFFLINE_MESSAGE, 0)
   }
@@ -41,7 +58,7 @@ const request = async (method, path, body) => {
   if (res.status === 204) return null
   if (res.ok) return res.json()
 
-  const errorBody = res.status === 400 ? await res.json().catch(() => ({})) : {}
+  const errorBody = [400, 413].includes(res.status) ? await res.json().catch(() => ({})) : {}
   throw createError(FAILED_MESSAGE, res.status, toFields(errorBody))
 }
 
@@ -63,3 +80,22 @@ export const getMe = async () => {
 }
 
 export const changeNickname = (nickname) => request('PATCH', '/api/me', { nickname })
+
+const toRecordBody = (record) =>
+  Object.fromEntries(RECORD_FIELDS.map((name) => [name, record[name]]))
+
+export const getRecords = () => request('GET', '/api/records')
+
+export const createRecord = (record) => request('POST', '/api/records', toRecordBody(record))
+
+export const updateRecord = (id, record) =>
+  request('PUT', `/api/records/${id}`, toRecordBody(record))
+
+export const deleteRecord = (id) => request('DELETE', `/api/records/${id}`)
+
+export const uploadPhoto = async (blob) => {
+  const form = new FormData()
+  form.append('photo', blob, 'photo.jpg')
+  const { photoUrl } = await request('POST', '/api/photos', form)
+  return photoUrl
+}
