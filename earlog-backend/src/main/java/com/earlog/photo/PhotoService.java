@@ -1,6 +1,7 @@
 package com.earlog.photo;
 
 import com.earlog.common.FieldErrorException;
+
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -8,6 +9,7 @@ import java.util.UUID;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.event.TransactionalEventListener;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.server.ResponseStatusException;
 
@@ -44,6 +46,11 @@ public class PhotoService {
         if (!photoUrl.isEmpty() && !Files.exists(pathOf(userId, photoUrl))) {
             throw new FieldErrorException("photoUrl", "사진을 다시 올려 주세요");
         }
+    }
+
+    @TransactionalEventListener
+    public void deleteFile(PhotoUnused event) throws IOException {
+        Files.deleteIfExists(pathOf(event.userId(), event.photoUrl()));
     }
 
     private Path pathOf(Long userId, String photoUrl) {

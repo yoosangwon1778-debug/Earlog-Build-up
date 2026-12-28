@@ -11,4 +11,5 @@ public interface SongRecordRepository extends JpaRepository<SongRecord, Long> {
     List<SongRecord> findByUserIdOrderByRecordDateAscCreatedAtAsc(Long userId);
 
     Optional<SongRecord> findByIdAndUserId(Long id, Long userId);
+    boolean existsByUserIdAndPhotoUrl(Long userId, String photoUrl);
 }
