@@ -40,6 +40,16 @@ public class PhotoService {
         return path;
     }
 
+    public void checkMine(Long userId, String photoUrl) {
+        if (!photoUrl.isEmpty() && !Files.exists(pathOf(userId, photoUrl))) {
+            throw new FieldErrorException("photoUrl", "사진을 다시 올려 주세요");
+        }
+    }
+
+    private Path pathOf(Long userId, String photoUrl) {
+        return pathOf(userId, UUID.fromString(photoUrl.replace("/api/photos/", "")));
+    }
+
     private Path pathOf(Long userId, UUID key) {
         return photoDir.resolve(userId.toString()).resolve(key + ".jpg");
     }

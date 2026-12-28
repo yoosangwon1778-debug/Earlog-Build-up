@@ -34,6 +34,9 @@ public record RecordRequest(
         @Size(max = 2000, message = "이야기는 2000자까지 적을 수 있어요")
         String story,
 
+        @Pattern(regexp = "^$|/api/photos/[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}", message = "사진을 다시 올려 주세요")
+        String photoUrl,
+
         @Size(max = 3, message = "태그는 3개까지 달 수 있어요")
         @UniqueElements(message = "같은 태그가 두 번 들어 있어요")
         List<@NotBlank(message = "빈 태그는 달 수 없어요") @Size(max = 30, message = "태그는 30자까지 적을 수 있어요") String> tags,
@@ -56,6 +59,7 @@ public record RecordRequest(
         song = clean(song);
         artist = clean(artist);
         story = clean(story);
+        photoUrl = clean(photoUrl);
         coverUrl = clean(coverUrl);
         musicUrl = clean(musicUrl);
         previewUrl = clean(previewUrl);

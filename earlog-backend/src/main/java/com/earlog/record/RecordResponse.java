@@ -14,6 +14,7 @@ public record RecordResponse(
         String genre,
         String mood,
         String story,
+        String photoUrl,
         List<String> tags,
         String coverUrl,
         String musicUrl,
@@ -26,7 +27,7 @@ public record RecordResponse(
     public static RecordResponse from(SongRecord r) {
         return new RecordResponse(
                 r.getId(), r.getRecordDate(), r.getSong(), r.getArtist(),
-                r.getRegion(), r.getGenre(), r.getMood(), r.getStory(),
+                r.getRegion(), r.getGenre(), r.getMood(), r.getStory(), r.getPhotoUrl(),
                 List.copyOf(r.getTags()),
                 r.getCoverUrl(), r.getMusicUrl(), r.getPreviewUrl(), r.getDeezerId(),
                 r.isCoverChecked(), r.getCreatedAt(), r.getUpdatedAt());

@@ -1,0 +1,2 @@
+ALTER TABLE records
+    ADD COLUMN photo_url VARCHAR(100) NOT NULL DEFAULT '' AFTER story;

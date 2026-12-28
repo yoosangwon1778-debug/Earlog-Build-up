@@ -24,6 +24,7 @@ public class SongRecord {
     private String genre;
     private String mood;
     private String story;
+    private String photoUrl;
     private String coverUrl;
     private String musicUrl;
     private String previewUrl;
@@ -59,6 +60,7 @@ public class SongRecord {
         this.genre = request.genre();
         this.mood = request.mood();
         this.story = request.story();
+        this.photoUrl = request.photoUrl();
         this.coverUrl = request.coverUrl();
         this.musicUrl = request.musicUrl();
         this.previewUrl = request.previewUrl();
@@ -102,6 +104,10 @@ public class SongRecord {
 
     public String getStory() {
         return story;
+    }
+
+    public String getPhotoUrl() {
+        return photoUrl;
     }
 
     public String getCoverUrl() {

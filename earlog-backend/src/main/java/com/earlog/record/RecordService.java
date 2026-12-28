@@ -1,5 +1,6 @@
 package com.earlog.record;
 
+import com.earlog.photo.PhotoService;
 import java.util.List;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -10,9 +11,11 @@ import org.springframework.web.server.ResponseStatusException;
 public class RecordService {
 
     private final SongRecordRepository songRecordRepository;
+    private final PhotoService photoService;
 
-    public RecordService(SongRecordRepository songRecordRepository) {
+    public RecordService(SongRecordRepository songRecordRepository, PhotoService photoService) {
         this.songRecordRepository = songRecordRepository;
+        this.photoService = photoService;
     }
 
     @Transactional(readOnly = true)
@@ -25,6 +28,7 @@ public class RecordService {
 
     @Transactional
     public RecordResponse create(Long userId, RecordRequest request) {
+        photoService.checkMine(userId, request.photoUrl());
         SongRecord record = songRecordRepository.save(new SongRecord(userId, request));
         return RecordResponse.from(record);
     }
@@ -32,6 +36,7 @@ public class RecordService {
     @Transactional
     public RecordResponse update(Long userId, Long id, RecordRequest request) {
         SongRecord record = findMine(userId, id);
+        photoService.checkMine(userId, request.photoUrl());
         record.change(request);
         return RecordResponse.from(songRecordRepository.saveAndFlush(record));
     }
