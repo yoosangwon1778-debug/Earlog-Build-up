@@ -2,6 +2,7 @@ package com.earlog.music;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.client.match.MockRestRequestMatchers.queryParam;
+import static org.springframework.test.web.client.match.MockRestRequestMatchers.requestTo;
 import static org.springframework.test.web.client.response.MockRestResponseCreators.withSuccess;
 
 import java.util.List;
@@ -37,5 +38,17 @@ class DeezerClientTest {
                 """, MediaType.APPLICATION_JSON));
 
         assertThat(client.search("밤편지")).isEmpty();
+    }
+
+    // 곡 번호로 미리듣기 주소를 찾고, 없는 곡이면 null을 주는지
+    @Test
+    void findsPreview() {
+        deezer.expect(requestTo("https://api.deezer.com/track/77")).andRespond(withSuccess(
+                "{\"id\":77,\"preview\":\"https://d.com/15min.mp3\"}", MediaType.APPLICATION_JSON));
+        deezer.expect(requestTo("https://api.deezer.com/track/0")).andRespond(withSuccess(
+                "{\"error\":{\"type\":\"DataException\",\"message\":\"no data\",\"code\":800}}", MediaType.APPLICATION_JSON));
+
+        assertThat(client.findPreview(77)).isEqualTo("https://d.com/15min.mp3");
+        assertThat(client.findPreview(0)).isNull();
     }
 }

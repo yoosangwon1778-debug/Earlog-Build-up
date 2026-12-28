@@ -27,6 +27,17 @@ public class DeezerClient {
                 .toList();
     }
 
+    public String findPreview(long id) {
+        return restClient.get()
+                .uri("/track/{id}", id)
+                .retrieve()
+                .body(Track.class)
+                .preview();
+    }
+
+    private record Track(String preview) {
+    }
+
     private record Result(List<Song> data) {
     }
 

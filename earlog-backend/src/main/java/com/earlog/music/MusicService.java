@@ -53,6 +53,20 @@ public class MusicService {
                 .toList();
     }
 
+    public PreviewResponse getDeezerPreview(long id) {
+        String previewUrl;
+        try {
+            previewUrl = deezerClient.findPreview(id);
+        } catch (RuntimeException e) {
+            log.warn("Deezer 미리듣기 실패", e);
+            throw new ResponseStatusException(HttpStatus.BAD_GATEWAY);
+        }
+        if (previewUrl == null || previewUrl.isEmpty()) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND);
+        }
+        return new PreviewResponse(previewUrl);
+    }
+
     private String sameKey(MusicTrack track) {
         return (track.title() + "|" + track.artist()).toLowerCase().replaceAll("\\s", "");
     }

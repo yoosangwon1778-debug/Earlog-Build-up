@@ -56,4 +56,24 @@ class MusicServiceTest {
                 .isInstanceOfSatisfying(ResponseStatusException.class,
                         e -> assertThat(e.getStatusCode()).isEqualTo(HttpStatus.BAD_GATEWAY));
     }
+
+    // 미리듣기: 있으면 주소를 주고, 없는 곡은 404, Deezer가 답하지 않으면 502인지
+    @Test
+    void deezerPreview() {
+        when(deezer.findPreview(1)).thenReturn("https://d.com/p.mp3");
+        when(deezer.findPreview(2)).thenReturn("");
+        when(deezer.findPreview(3)).thenReturn(null);
+        when(deezer.findPreview(4)).thenThrow(new ResourceAccessException("끊김"));
+
+        assertThat(service.getDeezerPreview(1).previewUrl()).isEqualTo("https://d.com/p.mp3");
+        previewFails(2, HttpStatus.NOT_FOUND);
+        previewFails(3, HttpStatus.NOT_FOUND);
+        previewFails(4, HttpStatus.BAD_GATEWAY);
+    }
+
+    void previewFails(long id, HttpStatus expected) {
+        assertThatThrownBy(() -> service.getDeezerPreview(id))
+                .isInstanceOfSatisfying(ResponseStatusException.class,
+                        e -> assertThat(e.getStatusCode()).isEqualTo(expected));
+    }
 }
