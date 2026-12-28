@@ -166,7 +166,7 @@ const Write = () => {
         artist: current.artist.trim(),
         story: current.story.trim(),
         musicUrl: current.musicUrl.trim(),
-        coverChecked: true, // 사용자가 직접 저장한 기록 → 커버 자동 채우기 대상에서 빼기 ('커버 빼기' 존중)
+        coverChecked: true, // 서버가 꼭 받아야 하는 값
       })
       clearDraft()
       if (aliveRef.current) navigate(`/record/${saved.date}`, { state: { focusId: saved.id } }) // 상세 화면에서 이 카드로 스크롤
