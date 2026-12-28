@@ -8,7 +8,7 @@ import { useAuth } from '../contexts/AuthContext'
 import CoverArt from './CoverArt'
 
 const Sidebar = () => {
-  const { records } = useRecords()
+  const { records, loading, loadError } = useRecords()
   const { user, logout } = useAuth()
   const [logoutError, setLogoutError] = useState('')
   const sendingRef = useRef(false)
@@ -52,7 +52,7 @@ const Sidebar = () => {
       </nav>
 
       <div className="sidebar-bottom">
-        {recent ? (
+        {!loading && !loadError && (recent ? (
           <Link to={`/record/${recent.date}`} className='recent-card'>
             <CoverArt mood={recent.mood} coverUrl={recent.coverUrl} photoUrl={recent.photoUrl} size={44} lp={false} />
             <div>
@@ -68,7 +68,7 @@ const Sidebar = () => {
               <p className="recent-song">오늘의 노래를 남겨 볼까요?</p>
             </div>
           </Link>
-        )}
+        ))}
 
         {logoutError && <p className='logout-error' role='alert'>{logoutError}</p>}
         <div className="profile-row">

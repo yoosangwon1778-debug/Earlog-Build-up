@@ -50,11 +50,13 @@ export const AuthProvider = ({ children }) => {
         })
     }
 
+    const expire = () => changeUser(null)
+
     const changeNickname = async (nickname) => changeUser(await api.changeNickname(nickname))
 
     return (
         <AuthContext.Provider
-            value={{ user, loading, loadError, checkLogin, signup, login, logout, changeNickname }}
+            value={{ user, loading, loadError, checkLogin, signup, login, logout, expire, changeNickname }}
         >
             {children}
         </AuthContext.Provider>
