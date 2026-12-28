@@ -39,7 +39,7 @@
 - 상황 태그는 최대 3개, 같은 기록 안에서 중복 금지
 - 기록 JSON의 이름은 프론트와 맞춰요: `id` `date` `song` `artist` `region` `genre` `mood` `story` `tags` `photoUrl` `coverUrl` `musicUrl` `previewUrl` `deezerId` `coverChecked` `createdAt` `updatedAt`
 - `deezerId`는 Deezer 곡 번호예요. Deezer 미리듣기 주소는 15분 뒤 막혀서 저장하지 않고, `previewUrl`은 iTunes 곡에만 있어요.
-- `coverChecked`는 프론트가 옛 기록의 앨범 커버를 자동으로 찾을지 정하는 값(true/false)이에요. 빠지면 사용자가 뺀 커버가 다시 생겨요.
+- `coverChecked`(true/false)는 꼭 보내야 하는 값이에요. 프론트는 항상 `true`로 보내요. 옛 기록의 커버를 자동으로 찾던 기능에 쓰던 값인데, 그 기능은 12/28에 없앴어요.
 - 시각은 한국 시간 `2026-12-23T11:08:00` 형식으로 응답해요. 프론트가 글자를 잘라 쓰기 때문에 UTC(`Z`)로 주면 9시간 어긋나 보여요.
 - 사진 (12/28 결정): JPEG만, 최대 5MB. 프론트가 긴 변 1200px 이하 JPEG(품질 0.8)로 줄여서 보내요. 파일은 레포 밖 폴더(`earlog.photo-dir`, 기본 `사용자폴더/earlog-photos`)의 `회원번호/UUID.jpg`에 저장하고, DB에는 `photoUrl`(`/api/photos/UUID`)만 저장해요. 사진이 없으면 `photoUrl`은 빈 글자예요.
 - 기록에서 사진을 바꾸거나 빼면 옛 파일을, 기록을 삭제하면 그 사진 파일을 지워요. DB 저장이 성공한 뒤에 지우고, 다른 기록이 같은 사진을 쓰고 있으면 지우지 않아요.
@@ -87,12 +87,12 @@
 - [x] 2. MySQL 연결, `users` 테이블
 - [x] 3. 회원가입·로그인·로그아웃·내 정보 API
 - [x] 4. 프론트와 첫 연결: `vite.config.js`에서 `/api`를 `localhost:8080`으로 넘기고 로그인 화면 연결
-- [ ] 5. 기록 API와 화면 연결 (API는 완성, 화면은 6단계 사진 API까지 만든 뒤 한 번에 연결)
-- [ ] 6. 사진 저장 (API는 완성, 화면은 5단계와 함께 연결)
+- [x] 5. 기록 API와 화면 연결
+- [x] 6. 사진 저장 (올리기, 보기, 안 쓰는 파일 지우기, 화면 연결)
 - [ ] 7. 음악·유튜브 검색을 서버로 옮기기
 - [ ] 8. 카카오 로그인
 - [ ] 9. 재생 기록
-- [ ] 10. 배포
+- [ ] 10. 배포 (그 전에: 어느 기록에도 연결되지 않은 사진 파일 정리)
 
 지금 단계에 필요 없는 기능은 미리 만들지 않아요.
 
@@ -101,6 +101,7 @@
 - DB 비밀번호와 API 키는 코드나 Git에 넣지 않고 환경 변수로 읽어요.
 - 비밀번호는 BCrypt로 저장하고 로그에 남기지 않아요.
 - 쿠키 로그인이라 CSRF 방어를 끄지 않아요. Spring Security의 SPA용 설정 `csrf.spa()`를 써요.
+- 로그인 유지 시간은 마지막 요청부터 2시간이에요 (`server.servlet.session.timeout=2h`, 12/28 결정).
 
 ## 테스트
 
