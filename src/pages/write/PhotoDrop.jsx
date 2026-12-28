@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useRef, useState } from 'react'
 import { ImageIcon } from 'lucide-react'
 import Button from '../../components/Button'
 import { shrinkImage } from '../../lib/image'
@@ -7,11 +7,12 @@ import './PhotoDrop.css'
 const MAX_SIZE = 10 * 1024 * 1024
 const TYPES = ['image/jpeg', 'image/png']
 
-const PhotoDrop = ({ value, onChange }) => {
+const PhotoDrop = ({ value, onPick, onRemove, onReading, serverError }) => {
+  const readRef = useRef(0)
   const [isDragging, setIsDragging] = useState(false)
   const [error, setError] = useState('')
 
-  const readFile = (file) => {
+  const readFile = async (file) => {
     if (!file) return
     if (!TYPES.includes(file.type)) {
       setError('JPG나 PNG 사진만 올릴 수 있어요')
@@ -22,12 +23,26 @@ const PhotoDrop = ({ value, onChange }) => {
       return
     }
     setError('')
-    shrinkImage(file)
-      .then((url) => onChange(url))
-      .catch(() => setError('사진을 읽지 못했어요. 다른 사진으로 해 주세요'))
+    readRef.current += 1
+    const read = readRef.current
+    onReading(true)
+    try {
+      const blob = await shrinkImage(file)
+      if (read === readRef.current) onPick(blob)
+    } catch {
+      if (read === readRef.current) setError('사진을 읽지 못했어요. 다른 사진으로 해 주세요')
+    }
+    if (read === readRef.current) onReading(false)
   }
 
-  const onPick = (e) => {
+  const removePhoto = () => {
+    readRef.current += 1
+    setError('')
+    onReading(false)
+    onRemove()
+  }
+
+  const onFileChange = (e) => {
     readFile(e.target.files[0])
     e.target.value = ''
   }
@@ -57,7 +72,7 @@ const PhotoDrop = ({ value, onChange }) => {
           type='file'
           className='photo-drop-input'
           accept='image/jpeg, image/png'
-          onChange={onPick}
+          onChange={onFileChange}
         />
         {value ? (
           <img className='photo-drop-img' src={value} alt='올린 장면 사진' />
@@ -77,10 +92,10 @@ const PhotoDrop = ({ value, onChange }) => {
         )}
       </label>
 
-      {error && <p className='photo-drop-error'>{error}</p>}
+      {(error || serverError) && <p className='photo-drop-error' role='alert'>{error || serverError}</p>}
 
       {value && (
-        <Button variant='secondary' onClick={() => onChange('')}>사진 빼기</Button>
+        <Button variant='secondary' onClick={removePhoto}>사진 빼기</Button>
       )}
 
       <p className='photo-drop-note'>

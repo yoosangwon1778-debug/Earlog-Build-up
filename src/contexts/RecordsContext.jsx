@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useEffect, useState } from 'react'
+import React, { createContext, startTransition, useContext, useEffect, useState } from 'react'
 import * as api from '../lib/api'
 import { useAuth } from './AuthContext'
 
@@ -24,7 +24,7 @@ export const RecordsProvider = ({ children }) => {
                 if (!cancelled) setData({ userId, records: list, error: '' })
             } catch (error) {
                 if (cancelled) return
-                if (error.status === 401) expire()
+                if (error.status === 401) expire(userId)
                 else setData({ userId, records: [], error: error.message })
             }
         }
@@ -47,12 +47,24 @@ export const RecordsProvider = ({ children }) => {
         )
     }
 
-    const saveRecord = (record) => {
-        changeRecords((list) => [...list.filter((r) => r.id !== record.id), record])
+    const saveRecord = async (record) => {
+        const saved = record.id
+            ? await api.updateRecord(record.id, record)
+            : await api.createRecord(record)
+        changeRecords((list) => [...list.filter((r) => r.id !== saved.id), saved])
+        return saved
     }
 
-    const deleteRecord = (id) => {
-        changeRecords((list) => list.filter((r) => r.id !== id))
+    const deleteRecord = async (id, onDeleted) => {
+        try {
+            await api.deleteRecord(id)
+        } catch (error) {
+            if (error.status !== 404) throw error
+        }
+        startTransition(() => {
+            onDeleted?.()
+            changeRecords((list) => list.filter((r) => r.id !== id))
+        })
     }
 
     return (

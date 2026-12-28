@@ -18,7 +18,11 @@ export const shrinkImage = (file) =>
       ctx.drawImage(img, 0, 0, canvas.width, canvas.height)
 
       URL.revokeObjectURL(url)
-      resolve(canvas.toDataURL('image/jpeg', QUALITY))
+      canvas.toBlob(
+        (blob) => (blob ? resolve(blob) : reject(new Error('사진을 읽지 못했어요'))),
+        'image/jpeg',
+        QUALITY,
+      )
     }
 
     img.onerror = () => {

@@ -8,6 +8,7 @@ import AuthField from './auth/AuthField'
 import AuthHead from './auth/AuthHead'
 import { checkEmail } from './auth/authCheck'
 import { useAuth } from '../contexts/AuthContext'
+import { getDraftPath } from '../lib/draft'
 
 const Login = () => {
   const navigate = useNavigate()
@@ -15,7 +16,9 @@ const Login = () => {
   const [email, setEmail] = useState('')
   const [pw, setPw] = useState('')
   const [errors, setErrors] = useState({})
-  const [notice, setNotice] = useState('')
+  const [notice, setNotice] = useState(() =>
+    getDraftPath() ? '로그인이 풀렸어요. 다시 로그인하면 쓰던 글을 이어서 쓸 수 있어요' : ''
+  )
   const sendingRef = useRef(false)
 
   const handleSubmit = async (e) => {
@@ -32,7 +35,7 @@ const Login = () => {
     sendingRef.current = true
     try {
       await login({ email: email.trim(), password: pw })
-      navigate('/calendar')
+      navigate(getDraftPath() || '/calendar')
     } catch (error) {
       setErrors(error.fields)
       if (Object.keys(error.fields).length === 0) setNotice(error.message)

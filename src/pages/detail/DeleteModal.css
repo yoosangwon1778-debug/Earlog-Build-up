@@ -65,3 +65,9 @@
 .delete-actions .btn {
     flex: 1;
 }
+
+.delete-error {
+  margin: 0;
+  color: var(--danger);
+  font-size: 13px;
+}

@@ -1,6 +1,7 @@
 import React, { createContext, startTransition, useContext, useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import * as api from '../lib/api'
+import { clearDraft, clearOthersDraft } from '../lib/draft'
 
 const AuthContext = createContext(null)
 
@@ -9,10 +10,13 @@ export const AuthProvider = ({ children }) => {
     const [loading, setLoading] = useState(true)
     const [loadError, setLoadError] = useState('')
     const checkRef = useRef(0)
+    const userIdRef = useRef(null)
     const navigate = useNavigate()
 
     const changeUser = (nextUser) => {
         checkRef.current += 1
+        userIdRef.current = nextUser?.id ?? null
+        if (nextUser) clearOthersDraft(nextUser.id)
         setUser(nextUser)
         setLoadError('')
         setLoading(false)
@@ -44,13 +48,18 @@ export const AuthProvider = ({ children }) => {
 
     const logout = async () => {
         await api.logout()
+        clearDraft()
         startTransition(() => {
             navigate('/')
             changeUser(null)
         })
     }
 
-    const expire = () => changeUser(null)
+    const expire = (userId, beforeLeave) => {
+        if (userIdRef.current !== userId) return
+        beforeLeave?.()
+        changeUser(null)
+    }
 
     const changeNickname = async (nickname) => changeUser(await api.changeNickname(nickname))
 

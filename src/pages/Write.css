@@ -196,3 +196,20 @@
     font-size: 13px;
     font-weight: 500;
 }
+
+.write-restored {
+  margin: 0;
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  background-color: var(--accent-soft);
+  color: var(--accent-text);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.write-failed {
+  margin: 0;
+  color: var(--danger);
+  font-size: 13px;
+  text-align: right;
+}

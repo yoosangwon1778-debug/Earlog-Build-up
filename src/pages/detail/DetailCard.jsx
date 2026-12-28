@@ -1,9 +1,10 @@
-import React, { useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { Pencil, Trash2 } from 'lucide-react'
-import { formatHeadDate, fromDateKey, toStamp } from '../../lib/date'
+import { formatHeadDate, fromDateKey } from '../../lib/date'
 import { MOODS } from '../../constants/taxonomy'
 import { toWatchUrl } from '../../lib/youtube'
 import { useRecords } from '../../contexts/RecordsContext'
+import { useAuth } from '../../contexts/AuthContext'
 import DetailPhoto from './DetailPhoto'
 import MusicPlayer from './MusicPlayer'
 import DeleteModal from './DeleteModal'
@@ -17,15 +18,60 @@ const stamp = (iso) =>
 // 영상 · 삭제 창 상태를 카드마다 따로 가지려고 컴포넌트로 뺐어요.
 const DetailCard = ({ record, onDeleted }) => {
   const { saveRecord, deleteRecord } = useRecords()
+  const { user, expire } = useAuth()
+  const [videoError, setVideoError] = useState('')
+  const savingVideoRef = useRef(false)
   const [showDelete, setShowDelete] = useState(false)
+  const [deleting, setDeleting] = useState(false)
+  const [deleteError, setDeleteError] = useState('')
+  const deletingRef = useRef(false)
+  const aliveRef = useRef(true)
   const [videoBox, setVideoBox] = useState(null) // 전곡 영상이 들어갈 왼쪽 빈 상자
   const [videoOn, setVideoOn] = useState(false) // true면 커버 대신 영상
   const moodInfo = MOODS.find((m) => m.id === record.mood) || MOODS[0]
 
-  const handleDelete = () => {
+  useEffect(() => {
+    aliveRef.current = true
+    return () => {
+      aliveRef.current = false
+    }
+  }, [])
+
+  const closeDelete = () => {
+    if (deletingRef.current) return
     setShowDelete(false)
-    onDeleted(record)
-    deleteRecord(record.id)
+    setDeleteError('')
+  }
+
+  const handleDelete = async () => {
+    if (deletingRef.current) return
+    deletingRef.current = true
+    setDeleting(true)
+    setDeleteError('')
+    try {
+      await deleteRecord(record.id, () => {
+        if (aliveRef.current) onDeleted()
+      })
+    } catch (error) {
+      if (error.status === 401) expire(user.id)
+      else setDeleteError(`삭제하지 못했어요. ${error.message}`)
+      deletingRef.current = false
+      setDeleting(false)
+    }
+  }
+
+  const handlePickVideo = async (video) => {
+    if (savingVideoRef.current) return
+    savingVideoRef.current = true
+    setVideoError('')
+    try {
+      await saveRecord({ ...record, musicUrl: toWatchUrl(video.id) })
+    } catch (error) {
+      if (error.status === 401) expire(user.id)
+      else setVideoError(`영상을 저장하지 못했어요. ${error.fields.musicUrl || error.message}`)
+    } finally {
+      savingVideoRef.current = false
+    }
   }
 
   return (
@@ -77,10 +123,11 @@ const DetailCard = ({ record, onDeleted }) => {
           deezerId={record.deezerId}
           song={record.song}
           artist={record.artist}
-          onPickVideo={(video) => saveRecord({ ...record, musicUrl: toWatchUrl(video.id), updatedAt: toStamp(new Date()) })}
+          onPickVideo={handlePickVideo}
           videoBox={videoBox}
           onVideoShow={setVideoOn}
         />
+        {videoError && <p className='detail-error' role='alert'>{videoError}</p>}
 
         <p className='detail-stamp'>
           작성 {stamp(record.createdAt)}
@@ -102,7 +149,9 @@ const DetailCard = ({ record, onDeleted }) => {
       {showDelete && (
         <DeleteModal
           record={record}
-          onCancel={() => setShowDelete(false)}
+          deleting={deleting}
+          error={deleteError}
+          onCancel={closeDelete}
           onConfirm={handleDelete}
         />
       )}

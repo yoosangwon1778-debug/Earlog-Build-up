@@ -3,7 +3,7 @@ import CoverArt from '../../components/CoverArt'
 import Button from '../../components/Button'
 import './DeleteModal.css'
 
-const DeleteModal = ({ record, onCancel, onConfirm }) => {
+const DeleteModal = ({ record, deleting, error, onCancel, onConfirm }) => {
   useEffect(() => {
     const onKey = (e) => {
       if (e.key === 'Escape') onCancel()
@@ -35,9 +35,11 @@ const DeleteModal = ({ record, onCancel, onConfirm }) => {
         <h2 id='delete-title' className='delete-title'>이 기록을 삭제할까요?</h2>
         <p className='delete-desc'>사진과 이야기가 함께 지워지고 되돌릴 수 없어요.</p>
 
+        {error && <p className='delete-error' role='alert'>{error}</p>}
+
         <div className='delete-actions'>
-          <Button variant='secondary' onClick={onCancel}>취소</Button>
-          <Button variant='danger' onClick={onConfirm}>삭제</Button>
+          <Button variant='secondary' onClick={onCancel} disabled={deleting}>취소</Button>
+          <Button variant='danger' onClick={onConfirm} disabled={deleting}>{deleting ? '삭제하는 중…' : '삭제'}</Button>
         </div>
       </div>
     </div>
