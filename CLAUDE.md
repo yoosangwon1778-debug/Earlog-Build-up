@@ -48,6 +48,7 @@ React(Vite) + React Router로 바로 시작. 반복되는 부분은 컴포넌트
 - 사진은 저장 버튼을 눌렀을 때 줄여서(`src/lib/image.js`) 먼저 올리고, 받은 `photoUrl`을 기록에 넣음
 - 로그인이 풀리면(401) 쓰던 글을 `src/lib/draft.js`로 sessionStorage에 보관한 뒤 `expire()`. 저장 성공 · 취소 · 로그아웃 · 다른 회원 로그인 때 지움
 - 로그인·회원가입은 서버(`earlog-backend`)와 연결됨 (12/24). 서버 요청은 `src/lib/api.js`, 로그인한 회원은 `src/contexts/AuthContext.jsx`의 `useAuth()`에서만 가져다 씀
+- 곡, 미리듣기, 영상 검색은 서버를 거침 (12/28). 화면은 `src/lib/music.js` · `src/lib/youtube.js`의 함수를 부르고, 유튜브 키는 서버에만 둠
 
 ## Git
 

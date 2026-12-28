@@ -99,3 +99,12 @@ export const uploadPhoto = async (blob) => {
   const { photoUrl } = await request('POST', '/api/photos', form)
   return photoUrl
 }
+
+export const searchMusic = (term) =>
+  request('GET', `/api/music/search?q=${encodeURIComponent(term)}`)
+
+export const fetchDeezerPreview = (deezerId) =>
+  request('GET', `/api/music/deezer/${encodeURIComponent(deezerId)}/preview`)
+
+export const searchYoutube = (term) =>
+  request('GET', `/api/videos/search?q=${encodeURIComponent(term)}`)
