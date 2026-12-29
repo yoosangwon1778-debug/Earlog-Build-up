@@ -44,6 +44,7 @@
 - 사진 (12/28 결정): JPEG만, 최대 5MB. 프론트가 긴 변 1200px 이하 JPEG(품질 0.8)로 줄여서 보내요. 파일은 레포 밖 폴더(`earlog.photo-dir`, 기본 `사용자폴더/earlog-photos`)의 `회원번호/UUID.jpg`에 저장하고, DB에는 `photoUrl`(`/api/photos/UUID`)만 저장해요. 사진이 없으면 `photoUrl`은 빈 글자예요.
 - 기록에서 사진을 바꾸거나 빼면 옛 파일을, 기록을 삭제하면 그 사진 파일을 지워요. DB 저장이 성공한 뒤에 지우고, 다른 기록이 같은 사진을 쓰고 있으면 지우지 않아요.
 - 브라우저(localStorage)에 있던 기록은 서버로 옮기지 않아요. 새 회원은 샘플 기록 없이 빈 달력으로 시작해요. (12/28 결정)
+- 카카오 로그인 (12/29 결정): 회원번호와 닉네임만 받고 **이메일은 받지 않아요**. 카카오 회원은 `users`의 이메일과 비밀번호가 비어 있어요(NULL). 이메일로 가입한 회원과 자동으로 합치지 않고 서로 다른 회원으로 둬요. 카카오 개발자 사이트의 앱은 지도 앱과 따로 만들어요.
 
 ## 테이블
 
@@ -98,7 +99,7 @@
 
 ## 보안
 
-- DB 비밀번호와 API 키는 코드나 Git에 넣지 않고 환경 변수로 읽어요. (`EARLOG_DB_PASSWORD`, `EARLOG_YOUTUBE_API_KEY`)
+- DB 비밀번호와 API 키는 코드나 Git에 넣지 않고 환경 변수로 읽어요. (`EARLOG_DB_PASSWORD`, `EARLOG_YOUTUBE_API_KEY`, `EARLOG_KAKAO_CLIENT_ID`, `EARLOG_KAKAO_CLIENT_SECRET`)
 - 비밀번호는 BCrypt로 저장하고 로그에 남기지 않아요.
 - 쿠키 로그인이라 CSRF 방어를 끄지 않아요. Spring Security의 SPA용 설정 `csrf.spa()`를 써요.
 - 로그인 유지 시간은 마지막 요청부터 2시간이에요 (`server.servlet.session.timeout=2h`, 12/28 결정).
