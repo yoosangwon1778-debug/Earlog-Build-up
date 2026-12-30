@@ -1,7 +1,7 @@
 import React, { createContext, startTransition, useContext, useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import * as api from '../lib/api'
-import { clearDraft, clearOthersDraft } from '../lib/draft'
+import { clearDraft, clearKakaoReturn, clearOthersDraft, getDraftPath, hasKakaoReturn } from '../lib/draft'
 
 const AuthContext = createContext(null)
 
@@ -16,6 +16,7 @@ export const AuthProvider = ({ children }) => {
     const changeUser = (nextUser) => {
         checkRef.current += 1
         userIdRef.current = nextUser?.id ?? null
+        clearKakaoReturn()
         if (nextUser) clearOthersDraft(nextUser.id)
         setUser(nextUser)
         setLoadError('')
@@ -29,7 +30,13 @@ export const AuthProvider = ({ children }) => {
         setLoadError('')
         try {
             const me = await api.getMe()
-            if (check === checkRef.current) changeUser(me)
+            if (check !== checkRef.current) return
+            const fromKakao = hasKakaoReturn() && window.location.pathname === '/calendar'
+            startTransition(() => {
+                changeUser(me)
+                const draftPath = me && fromKakao ? getDraftPath() : ''
+                if (draftPath) navigate(draftPath, { replace: true })
+            })
         } catch (error) {
             if (check !== checkRef.current) return
             setLoadError(error.message)

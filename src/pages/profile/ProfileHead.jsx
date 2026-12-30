@@ -16,7 +16,7 @@ const ProfileHead = ({ nickname, email, since }) => {
         <div className='profile-head-text'>
           <h1 className='profile-head-name'>{nickname}</h1>
           <p className='profile-head-meta'>
-            {email}
+            {email || '카카오 계정으로 로그인'}
             {since && ` · ${since} 기록 중`}
           </p>
         </div>

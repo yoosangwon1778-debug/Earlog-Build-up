@@ -1,4 +1,5 @@
 const KEY = 'earlog-draft'
+const KAKAO_RETURN_KEY = 'earlog-kakao-return'
 
 const readDraft = () => {
   try {
@@ -35,3 +36,28 @@ export const clearOthersDraft = (userId) => {
 }
 
 export const getDraftPath = () => readDraft()?.path ?? ''
+
+export const markKakaoReturn = () => {
+  if (!getDraftPath()) return
+  try {
+    sessionStorage.setItem(KAKAO_RETURN_KEY, '1')
+  } catch {
+    return
+  }
+}
+
+export const hasKakaoReturn = () => {
+  try {
+    return sessionStorage.getItem(KAKAO_RETURN_KEY) === '1'
+  } catch {
+    return false
+  }
+}
+
+export const clearKakaoReturn = () => {
+  try {
+    sessionStorage.removeItem(KAKAO_RETURN_KEY)
+  } catch {
+    return
+  }
+}

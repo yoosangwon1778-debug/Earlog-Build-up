@@ -2,23 +2,25 @@ import React, { useRef, useState } from 'react'
 import AuthLayout from './auth/AuthLayout'
 import AuthIntro from './auth/AuthIntro'
 import LoginCovers from './auth/LoginCovers'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import Button from '../components/Button'
 import AuthField from './auth/AuthField'
 import AuthHead from './auth/AuthHead'
 import { checkEmail } from './auth/authCheck'
 import { useAuth } from '../contexts/AuthContext'
-import { getDraftPath } from '../lib/draft'
+import { getDraftPath, markKakaoReturn } from '../lib/draft'
 
 const Login = () => {
   const navigate = useNavigate()
+  const [searchParams] = useSearchParams()
   const { login } = useAuth()
   const [email, setEmail] = useState('')
   const [pw, setPw] = useState('')
   const [errors, setErrors] = useState({})
-  const [notice, setNotice] = useState(() =>
-    getDraftPath() ? '로그인이 풀렸어요. 다시 로그인하면 쓰던 글을 이어서 쓸 수 있어요' : ''
-  )
+  const [notice, setNotice] = useState(() => {
+    if (searchParams.get('error') === 'kakao') return '카카오 로그인을 마치지 못했어요. 다시 시도해 주세요'
+    return getDraftPath() ? '로그인이 풀렸어요. 다시 로그인하면 쓰던 글을 이어서 쓸 수 있어요' : ''
+  })
   const sendingRef = useRef(false)
 
   const handleSubmit = async (e) => {
@@ -46,8 +48,8 @@ const Login = () => {
 
   const handleKakao = () => {
     if (sendingRef.current) return
-    setErrors({})
-    setNotice('카카오 로그인은 아직 준비 중이에요')
+    markKakaoReturn()
+    window.location.href = '/api/auth/start/kakao'
   }
 
   return (
