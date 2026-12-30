@@ -1,5 +1,6 @@
 package com.earlog.common;
 
+import com.earlog.auth.KakaoLoginSuccessHandler;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpStatus;
@@ -19,12 +20,18 @@ public class SecurityConfig {
     }
 
     @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+    public SecurityFilterChain securityFilterChain(HttpSecurity http,
+                                                   KakaoLoginSuccessHandler kakaoLoginSuccessHandler) throws Exception {
         http
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/api/health", "/api/auth/signup", "/api/auth/login", "/error").permitAll()
                         .anyRequest().authenticated())
                 .csrf(csrf -> csrf.spa())
+                .oauth2Login(oauth -> oauth
+                        .authorizationEndpoint(endpoint -> endpoint.baseUri("/api/auth/start"))
+                        .redirectionEndpoint(endpoint -> endpoint.baseUri("/api/auth/callback/*"))
+                        .successHandler(kakaoLoginSuccessHandler)
+                        .failureHandler((request, response, exception) -> response.sendRedirect("/login?error=kakao")))
                 .logout(logout -> logout
                         .logoutUrl("/api/auth/logout")
                         .logoutSuccessHandler(new HttpStatusReturningLogoutSuccessHandler(HttpStatus.NO_CONTENT))
